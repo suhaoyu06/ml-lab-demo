@@ -1,0 +1,22 @@
+.course #plane { background:#f6f8fd; }
+.course .options { display:flex; gap:10px; flex-wrap:wrap; align-items:center; border-bottom:1px solid var(--line); padding-bottom:14px; }
+.course .options .actions { flex:1; }
+.course .options button { padding:7px 9px; white-space:nowrap; }
+.course #formula div { margin:0; line-height:1.65; }
+.course #focus { margin-top:auto; }
+.course .console { grid-column:1/-1; height:340px; }
+.course .topic { color:var(--blue); font-weight:600; }
+.course .heading { padding:20px 0; }
+.course .key { min-height:24px; }
+.course .board { align-self:stretch; }
+.course #metrics div { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:620px) {
+ .course .options {display:block}
+ .course .options .actions {margin-top:6px}
+ .course .topic {font-size:13px}
+ .course .controls button {padding:8px 6px}
+ .course .heading {padding:14px 0}
+ .course .controls {padding-top:8px}
+ .course .slider {margin-bottom:8px}
+ .course #plane {width:calc(100% + 12px); margin-inline:-6px}
+}

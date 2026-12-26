@@ -1,0 +1,700 @@
+/* 实验台与公共控件 */
+:root {
+  --ink: #14233e;
+  --muted: #5c6c86;
+  --line: #dfe5ef;
+  --blue: #3454ed;
+  --ui: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: 15px/1.5 var(--ui);
+  color: var(--ink);
+  background: #f3f6fb;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, p, pre, input { margin: 0; }
+code, input, output, pre, kbd { font-family: var(--ui); }
+button, select, input { cursor: pointer; }
+button, select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 9px;
+  font-weight: 550;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  gap: 7px;
+  transition: background .15s, color .15s, border-color .15s;
+}
+
+button:hover:not(:disabled) { background: #edf1ff; color: var(--blue); }
+button:disabled { opacity: .42; cursor: default; }
+button:active:not(:disabled) { transform: translateY(1px); }
+:focus-visible { outline: 3px solid #7f9cff; outline-offset: 2px; }
+button svg, label svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.85;
+  flex: none;
+}
+
+.wrap { width: min(1376px, 94%); margin: auto; }
+header { background: white; border-bottom: 1px solid var(--line); }
+nav, .brand, .heading, #phases, .toolbar, .toolbar label, .lesson-head,
+.timeline, .playback, .chart-info, .switch, .console-bar {
+  display: flex;
+  align-items: center;
+}
+
+nav { height: 68px; }
+.brand { gap: 10px; font-size: 23px; font-weight: 770; letter-spacing: -.9px; }
+.brand { color:var(--ink); text-decoration:none; white-space:nowrap; }
+.brand small { font-size:13px; font-weight:550; letter-spacing:0; color:var(--muted); }
+.brand:hover small { color:var(--blue); }
+.labs { display: flex; margin-left: 30px; gap: 6px; }
+.labs a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 7px 14px;
+  font-size: 15px;
+  font-weight: 620;
+  border-radius: 9px;
+}
+
+.labs a[aria-current], .labs a:hover { color: var(--blue); background: #edf1ff; }
+
+#mode, #compare {
+  margin-left: auto;
+  background: #edf1ff;
+  color: #2e49cc;
+  padding: 8px 16px;
+}
+
+#mode:hover, #compare:hover { background: #dfe7ff; }
+.heading { justify-content: space-between; gap: 20px; padding: 24px 0; }
+h1 { font-size: clamp(25px, 2.2vw, 34px); line-height: 1.25; letter-spacing: -.035em; }
+#phases { gap: clamp(4px, .6vw, 11px); }
+#phases button { color: var(--muted); white-space: nowrap; padding: 4px; }
+#phases button + button::before {
+  content: "";
+  width: clamp(12px, 2.4vw, 40px);
+  height: 1px;
+  background: #ccd5e4;
+  margin-right: clamp(3px, .6vw, 10px);
+}
+
+#phases span {
+  font: 600 14px/26px var(--ui);
+  width: 28px;
+  background: white;
+  border-radius: 50%;
+  border: 1px solid #cfd9e9;
+}
+
+#phases button:hover, #phases [aria-current] { color: var(--blue); }
+#phases [aria-current] { font-weight: 700; }
+#phases [aria-current] span {
+  color: white;
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px #e1e8ff;
+}
+
+#phases .done span { background: #e3eaff; border-color: #d6dfff; color: var(--blue); }
+#phases .done + button::before { background: #92a7ff; }
+#phases button:disabled { opacity: 1; }
+#phases button:disabled:not([aria-current]) { opacity: .56; }
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(420px, 1fr);
+  gap: 20px;
+  padding-bottom: 28px;
+}
+
+.card, .console {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  box-shadow: 0 4px 14px #1f385508, 0 1px 2px #1f385504;
+}
+
+#chart { display: flex; flex-direction: column; min-width: 0; align-self: start; }
+.toolbar { padding: 19px 22px 8px; gap: 10px; font-size: 14px; }
+.toolbar label, #speed, #init {
+  border: 1px solid #d6deeb;
+  background: white;
+  height: 38px;
+  border-radius: 9px;
+}
+
+.toolbar label { font-weight: 600; padding: 0 8px 0 12px; }
+.toolbar label svg { color: var(--muted); }
+.toolbar select { height: 100%; padding: 0 4px; }
+.toolbar label:hover, #speed:hover, #init:hover { border-color: #a9bbfe; }
+#regen { margin-left: auto; }
+#regen, #init { padding-inline: 10px; }
+#init:hover { background: #f5f8ff; }
+
+.stage { flex: 1; display: grid; align-items: center; padding: 4px 10px 0; }
+#plot {
+  display: block;
+  width: 100%;
+  max-height: clamp(325px, 54vh, 545px);
+  aspect-ratio: 600 / 362;
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+  outline-offset: -3px;
+}
+
+#plot:focus-visible { border-radius: 14px; }
+#plot text { font-variant-numeric: tabular-nums; }
+#plot .dot { transition: r .12s; }
+#plot .dot:hover { r: 6px; }
+#plot .selection { animation: ripple 2s ease-out infinite; }
+@keyframes ripple {
+  from { stroke-opacity: .38; r: 8px; }
+  to { stroke-opacity: 0; r: 17px; }
+}
+
+.chart-info {
+  gap: 12px;
+  padding: 12px 24px 18px;
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 62px;
+}
+
+.switch { gap: 8px; cursor: pointer; white-space: nowrap; color: var(--ink); font-weight: 550; }
+.switch input { opacity: 0; position: absolute; width: 32px; height: 19px; }
+.switch span { border-radius: 14px; width: 32px; padding: 3px; background: #a1aec3; }
+.switch input:focus-visible + span { outline: 3px solid #9fb1ff; outline-offset: 2px; }
+.switch input:checked + span { background: var(--blue); }
+.switch span::after {
+  content: "";
+  background: white;
+  border-radius: 50%;
+  display: block;
+  width: 13px;
+  height: 13px;
+  transition: transform .16s;
+}
+
+.switch input:checked + span::after { transform: translateX(13px); }
+#hint { margin-left: auto; text-align: right; }
+#switchPoint, #trace { color: var(--blue); padding: 4px 8px; background: #edf1ff; white-space: nowrap; }
+#switchPoint:hover, #trace:hover { background: #dfe6ff; }
+
+footer, #quiz { border-top: 1px solid var(--line); padding: 16px 24px 20px; }
+.timeline { gap: 16px; }
+#round { font-size: 14px; font-weight: 650; }
+#count { font: 14px var(--ui); color: var(--muted); }
+#time { flex: 1; min-width: 0; accent-color: var(--blue); }
+.transport {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+#stats { font: 600 15px var(--ui); color: #495b78; }
+.playback { gap: 12px; }
+.playback button { height: 44px; min-width: 44px; border-radius: 12px; }
+#back, #next { border-color: var(--line); }
+#play, #quiz .next-question {
+  color: white;
+  background: var(--blue);
+  box-shadow: 0 3px 7px #233fca24;
+  font-weight: 650;
+  min-width: 108px;
+}
+
+#play:hover, #quiz .next-question:hover { background: #243fd0; }
+#speed { font-size: 14px; justify-self: end; padding: 0 9px; }
+#quiz { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+#quiz strong { width: 100%; font-size: 17px; }
+#quiz button { border-color: var(--line); }
+#quiz button:disabled { opacity: .75; }
+#quiz .next-question { margin-left: auto; }
+
+/* 先用自然语言讲清变化，再展示产生这个结果的计算与代码。 */
+.guide { min-width: 0; display: grid; grid-template-rows: auto 1fr; gap: 16px; }
+.lesson { padding: 22px 24px; min-width: 0; }
+.lesson-head { gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+h2 { font-size: 23px; letter-spacing: -.04em; line-height: 1.4; }
+#steps { font: 600 14px/1.5 var(--ui); color: #485e80; }
+#desc {
+  font-size: clamp(17px, 1.31vw, 19px);
+  line-height: 1.72;
+  margin: 11px 0 16px;
+  color: #263954;
+  text-wrap: pretty;
+}
+
+#math {
+  --panel: #f3f6fc;
+  color: #24354f;
+  font-variant-numeric: tabular-nums;
+  background: var(--panel);
+  border-radius: 13px;
+  padding: 12px 15px;
+}
+
+.equation {
+  font: 19px/1.55 var(--ui);
+  text-align: center;
+  color: #1b357f;
+  overflow-wrap: anywhere;
+}
+
+.equation sub { font-size: 72%; }
+.radical { display: inline-flex; align-items: center; white-space: nowrap; }
+.radical { font-size: 1.2em; }
+.radical span { border-top: 1px solid; line-height: 1.35; padding: 0 3px; font-size: .84em; }
+.calculation {
+  text-align: center;
+  font: 16px/1.55 var(--ui);
+  overflow-wrap: anywhere;
+}
+
+.calculation + .calculation { margin-top: 5px; }
+#math .numbers { font-size: clamp(15px, 1.25vw, 18px); line-height: 1.5; }
+#math .result { color: #263da5; font-weight: 650; }
+#math .detail { font: 14px/1.6 var(--ui); margin-top: 8px; text-align: center; }
+#math .equation + .calculation, #math .calculation + .equation { margin-top: 6px; }
+.values {
+  border-top: 1px solid #dce4f0;
+  margin-top: 9px;
+  padding-top: 7px;
+  display: grid;
+  gap: 2px;
+}
+
+.value-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 24px minmax(0,1fr) auto;
+  gap: 10px;
+  align-items: center;
+  font: 14px/1.5 var(--ui);
+  padding: 4px 6px;
+  text-align: left;
+  border-radius: 7px;
+}
+
+.number {
+  display: inline-block;
+  color: white;
+  width: 23px;
+  line-height: 23px;
+  border-radius: 50%;
+  background: var(--tone);
+  font: 650 13px/23px var(--ui);
+  text-align: center;
+}
+
+.value-row b { font-weight: 600; }
+button.value-row { grid-template-columns: 23px 1fr 94px; cursor: pointer; }
+button.value-row b { text-align: right; }
+button.value-row[aria-pressed=true], button.value-row:hover:not(:disabled) {
+  background: white;
+  border-color: #dae2ef;
+  color: var(--ink);
+}
+
+.bar { height: 7px; background: #dfe6f1; border-radius: 8px; }
+.bar i { border-radius: inherit; display: block; background: var(--tone); height: 100%; }
+.value-row small { color: #3354cb; font: 600 13px var(--ui); margin-right: 6px; }
+#math .values + .equation { margin-top: 8px; }
+#math .values:first-child { border: none; padding-top: 0; margin-top: 0; }
+
+.console {
+  display: flex;
+  flex-direction: column;
+  background: #121d32;
+  color: #deebff;
+  border-color: #121d32;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.console-bar {
+  border-bottom: 1px solid #2d3a51;
+  padding-inline: 16px;
+  gap: 10px;
+}
+
+.console-bar button {
+  font-size: 14px;
+  height: 48px;
+  border: none;
+  color: #a8b8d1;
+  border-radius: 0;
+  padding: 0 7px;
+}
+
+.console-bar button:hover:not(:disabled) { background: #ffffff09; color: white; }
+.console-bar [aria-pressed=true] { color: white; box-shadow: inset 0 -2px #829fff; }
+.console-bar [aria-pressed=true] svg { color: #94afff; }
+#copy { margin-left: auto; font-size: 13px; }
+#copy svg { width: 16px; }
+#src, #variables {
+  position: relative;
+  flex: 1 1 0;
+  overflow: auto;
+  min-height: 178px;
+  font: 14px/1.75 var(--ui);
+  padding: 9px 0;
+  scrollbar-color: #506280 transparent;
+  scrollbar-width: thin;
+  outline-offset: -3px;
+}
+
+#src pre { font: inherit; width: max-content; min-width: 100%; padding-right: 10px; }
+#src pre span {
+  display: inline-block;
+  color: #8496b6;
+  width: 44px;
+  text-align: center;
+  user-select: none;
+}
+
+#src .active { background: #263e72; box-shadow: inset 3px 0 #89b0ff; color: #fff; }
+#src .active span { color: #c0d5ff; }
+#src em { font-style: normal; color: #cfafff; }
+#src strong { font-weight: inherit; color: #73ddd0; }
+#variables { padding: 8px 20px; }
+#variables div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+#variables div + div { border-top: 1px solid #ffffff14; }
+#variables b { color: #8ee3d8; white-space: nowrap; }
+#variables span { overflow-wrap: anywhere; text-align: right; }
+
+/* GBDT 使用与聚类实验相同的时间轴和讲解区。 */
+.boost .toolbar { justify-content: space-between; }
+.boost .toolbar label { gap: 4px; }
+.boost .chart-info { min-height: 62px; padding-block: 8px 14px; }
+.boost #stats { white-space: nowrap; font-size: 14px; }
+.boost #plot { cursor: pointer; }
+.boost .tree-node:hover rect { stroke: var(--blue); stroke-width: 3px; }
+.sample-picker { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+.sample-picker select { border-color: var(--line); color: var(--ink); padding: 5px; }
+.boost #math .detail { text-align: left; border-top: 1px solid var(--line); padding-top: 8px; }
+
+@media (min-width: 861px) and (max-height: 810px) {
+  nav { height: 56px; }
+  .heading { padding: 13px 0; }
+  .toolbar { padding-top: 13px; }
+  .chart-info, .boost .chart-info { min-height: 50px; padding-block: 4px 8px; }
+  footer { padding-block: 10px 13px; }
+  .transport { margin-top: 9px; }
+  .lesson { padding: 16px 20px; }
+  #desc { margin: 8px 0 11px; line-height: 1.58; }
+  #plot { max-height: max(300px, calc(100vh - 336px)); }
+  .console-bar button { height: 42px; }
+  #src, #variables { min-height: 142px; line-height: 1.6; }
+  .guide { gap: 12px; }
+}
+
+@media (max-width: 1130px) {
+  .wrap { width: 96%; }
+  .lab { gap: 12px; }
+  .toolbar { padding-inline: 12px; gap: 5px; }
+  .chart-info, footer, #quiz, .lesson { padding-inline: 16px; }
+  .chart-info { font-size: 13px; gap: 8px; }
+  #phases button + button::before { width: 14px; margin-right: 2px; }
+  #src, #variables, #steps { font-size: 13px; }
+  .playback { gap: 7px; }
+  .boost .toolbar label { padding-inline: 6px; gap: 2px; }
+  .boost .toolbar svg { display: none; }
+  .boost .toolbar select { padding-inline: 0; }
+  .boost h1 { font-size: 23px; }
+}
+
+@media (min-width: 861px) and (max-width: 960px) {
+  .lab { grid-template-columns: 1.12fr 1fr; }
+  .toolbar, .boost .toolbar { font-size: 13px; gap: 3px; padding-inline: 9px; }
+  .toolbar svg { display: none; }
+  .toolbar label, #init, #regen { padding-inline: 6px; }
+  .chart-info { flex-wrap: wrap; font-size: 12px; }
+  .chart-info #hint { flex: 1; }
+  .lesson { padding: 15px; }
+  .heading { gap: 8px; }
+  #phases { gap: 0; }
+  #phases button { font-size: 13px; gap: 4px; }
+  #phases button + button::before { width: 10px; }
+  #stats, .boost #stats { font-size: 12px; }
+}
+
+@media (max-width: 860px) {
+  .wrap { width: min(94%, 730px); }
+  .heading { flex-wrap: wrap; padding-block: 16px; gap: 12px; }
+  .lab { grid-template-columns: 1fr; }
+  .guide { gap: 12px; }
+  #phases { width: 100%; justify-content: space-between; }
+  #src, #variables { flex: none; height: 215px; }
+  #src pre span { width: 34px; }
+  #plot { max-height: none; }
+  .lesson { padding: 18px; }
+  .chart-info { padding-block: 6px 12px; min-height: 50px; }
+  .toolbar { padding-top: 12px; }
+  footer { padding-block: 10px 14px; }
+  .transport { margin-top: 8px; }
+}
+
+@media (max-width: 960px) {
+  #src pre {
+    width: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding-left: 34px;
+  }
+  #src pre span { width: 34px; margin-left: -34px; }
+}
+
+@media (max-width: 620px) {
+  nav { height: 56px; }
+  .brand { font-size: 20px; gap: 7px; }
+  .brand svg { width: 30px; height: 30px; }
+  .labs { margin-left: 9px; gap: 0; }
+  .labs a { font-size: 13px; padding: 6px 8px; }
+  #mode, #compare { font-size: 14px; padding: 6px 10px; }
+  h1 { font-size: 23px; }
+  .heading { gap: 8px; padding-block: 12px; }
+  .card, .console { border-radius: 15px; }
+  #phases { gap: 0; }
+  #phases button { font-size: 13px; gap: 4px; padding: 4px 0; flex-direction: column; flex: 1; }
+  #phases button + button::before { display: none; }
+  #phases span { width: 23px; line-height: 21px; font-size: 12px; }
+  .toolbar { padding: 10px 10px 6px; gap: 6px; font-size: 13px; }
+  .toolbar label, #speed, #init { height: 34px; padding-inline: 5px; }
+  .boost .toolbar { gap: 3px; padding-inline: 6px; }
+  .boost .toolbar label { padding-inline: 3px; gap: 0; font-size: 12px; }
+  .boost .chart-info { padding-block: 4px 10px; min-height: 46px; }
+  .boost #stats { font-size: 12px; white-space: normal; }
+  .toolbar select { padding: 0; }
+  .toolbar svg { display: none; }
+  #regen, #init { padding: 5px; }
+  .stage { padding: 0 2px; }
+  .chart-info, footer, #quiz { padding-inline: 12px; }
+  .chart-info { flex-wrap: wrap; gap: 6px; font-size: 12px; }
+  .switch { gap: 4px; }
+  .switch span { width: 28px; }
+  .switch input:checked + span::after { transform: translateX(9px); }
+  #hint { flex: 1; }
+  #switchPoint, #trace { padding: 3px; }
+  #hint:has(~ button:not([hidden])) { font-size: 0; }
+  #hint:has(~ button:not([hidden]))::before { font-size: 12px; content: "点样本看距离"; }
+  #plot text { font-size: 15px; }
+  .tree-node text:first-of-type { font-size: 18px; }
+  .tree-node text:last-of-type { font-size: 13px; }
+  .timeline { gap: 10px; }
+  #stats, #round, #count, #speed { font-size: 12px; }
+  .playback { gap: 4px; }
+  .playback button { height: 36px; min-width: 34px; padding: 6px; border-radius: 9px; }
+  #play { min-width: 76px; font-size: 14px; }
+  .lesson { padding: 15px; }
+  #desc { font-size: 17px; line-height: 1.65; margin: 8px 0 12px; }
+  h2 { font-size: 20px; }
+  #math { padding: 10px; }
+  .equation { font-size: 17px; }
+  .calculation { font-size: 14px; }
+  #quiz { gap: 5px; }
+  #quiz button { font-size: 14px; padding: 6px; }
+  .console-bar { padding-inline: 8px; gap: 2px; }
+  .console-bar button { height: 44px; }
+  #copy { font-size: 12px; }
+}
+
+@media (max-width: 365px) {
+  .labs a { padding-inline: 4px; }
+  #mode svg, #compare svg { display: none; }
+  #mode, #compare { padding-inline: 5px; font-size: 13px; }
+  .boost .toolbar { flex-wrap: wrap; }
+  .boost .toolbar label { flex: 1; justify-content: center; white-space: nowrap; }
+  .toolbar, #phases button { font-size: 12px; }
+  .toolbar { padding-inline: 5px; gap: 2px; }
+  .transport { gap: 4px; }
+  #math .numbers { font-size: 13px; }
+  .chart-info, footer { padding-inline: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { transition: none !important; animation: none !important; }
+}
+
+#bridge { margin-top: 12px; font-size: 14px; color: var(--ink); }
+#bridge .flow { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 3px; }
+#bridge .flow div { text-align: center; background: #f2f5fa; padding: 7px 1px; border-radius: 8px; font-size: clamp(12px,1vw,15px); }
+#bridge .flow .current { background: #314fe1; color: white; }
+#bridge b { display: block; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#bridge p { margin: 6px 0; }
+#bridge svg { width: 100%; display: block; margin-top: 8px; cursor: pointer; }
+
+/* GBDT 总览 */
+#settings .toolbar { padding: 10px 16px; flex-wrap: wrap; justify-content: flex-start; gap: 12px; }
+#viewMode { color: var(--blue); background: white; border-color: var(--line); }
+#detailSteps { margin: 14px 0; }
+#detailSteps #phases { justify-content: center; }
+#settings { margin-bottom: 12px; }
+.story, .runline, #terms, #terms .term { display:flex; align-items:center; }
+.story { gap: 18px; margin: 18px 0 12px; flex-wrap: wrap; }
+.story h2 { font-size: 21px; }
+.story span, #panels p, #outcome { color: var(--muted); }
+#panels { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:14px; }
+#panels article { padding: 16px; display:flex; flex-direction:column; }
+#panels h3 { margin:0; font-size:18px; }
+#panels p { margin:6px 0; font-size:14px; min-height:3em; }
+#panels svg { width:100%; margin:auto 0; }
+#panels article > div { text-align:center; color:#007667; background:#edf9f6; padding:8px 2px; font-weight:650; border-radius:9px; }
+#panels article:nth-child(2) > div { background:#f4eeff; color:#7036b1; }
+.ensemble { margin:14px 0 30px; padding:14px 18px; }
+.runline { justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.runline button { border-color:var(--line); }
+#nextTree { background:var(--blue); color:white; }
+#terms { flex-wrap:wrap; gap:6px; margin:12px 0; font-weight:600; }
+#terms b { display:block; color:#007667; }
+#terms .term { gap:6px; }
+#terms button { flex-direction:column; gap:0; padding:2px 8px 5px; font-size:13px; border-color:var(--line); }
+#terms button svg { width:76px; height:44px; stroke:none; }
+#terms .future { opacity:.48; }
+#terms button[aria-pressed=true] { background:#f4eeff; border-color:#8042cb; color:#7036b1; }
+#outcome { font-size:14px; }
+@media(max-width:800px) {
+  #panels { grid-template-columns:1fr; }
+  #panels p { min-height:0; }
+  #panels svg { max-height:200px; }
+  .story { gap:4px; }
+  .runline button, #viewMode { font-size:13px; padding:7px; }
+  #settings .toolbar { gap:5px; padding:8px; }
+  .ensemble { padding:10px; }
+}
+#terms .pending { border-left:1px solid var(--line); padding-left:14px; margin-left:8px; color:var(--muted); font-size:13px; }
+
+/* 仅拖动编号时接管触摸，画布其余区域仍可滚动页面。 */
+#plot .handle { cursor: grab; touch-action: none; }
+#plot .handle:hover circle[r="18"] { opacity: .35; }
+#plot.dragging, #plot.dragging * { cursor: grabbing; }
+.toolbar select:disabled { cursor: default; opacity: .55; }
+
+/* 总览中的两条曲线移动到同一个坐标系。 */
+#settings { display:flex; align-items:center; flex-wrap:wrap; }
+#etaNote { margin-left:auto; color:var(--muted); padding:6px 16px; font-size:14px; }
+#replaySum { margin-left:auto; background:#e7ecff; color:#2846cc; }
+#panels { gap:30px; }
+#panels article { position:relative; transition:border-color .22s, box-shadow .22s; }
+#panels article + article::before {
+  content:"+"; position:absolute; right:100%; margin-right:1px; width:30px;
+  top:55%; font:700 26px/1 var(--ui); text-align:center; color:#7343c0;
+}
+#panels article:nth-child(3)::before { content:"="; color:var(--ink); }
+#panels article svg { display:block; overflow:visible; cursor:crosshair; }
+#panels[data-phase] article:last-child .gap,
+#panels[data-phase] article:last-child .curve { visibility:hidden; }
+#panels[data-phase="old"] article:first-child,
+#panels[data-phase="result"] article:last-child { border-color:#24a48e; box-shadow:0 0 0 2px #00867420; }
+#panels[data-phase="add"] article:nth-child(2) { border-color:#9869d9; box-shadow:0 0 0 2px #8042cb20; }
+.sample-line { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px 20px; margin:14px 0; }
+.sample-line label, #sumText span { font-size:14px; color:var(--muted); }
+#track { border-color:var(--line); background:white; padding:5px; color:var(--ink); }
+#sumText { text-align:center; font-size:17px; font-variant-numeric:tabular-nums; }
+#sumText b { color:#007667; }
+#sumText b:nth-of-type(2) { color:#7036b1; }
+
+/* 单树的两行分别对齐，看图时读解释，看代码时对照数字。 */
+#detailLab {
+  grid-template-columns:minmax(0,1.18fr) minmax(400px,1fr);
+  grid-template-areas:"chart lesson" "code math";
+  gap:16px;
+}
+#detailLab #chart { grid-area:chart; align-self:stretch; }
+#detailLab .lesson { grid-area:lesson; display:flex; flex-direction:column; gap:10px; }
+#detailLab .console { grid-area:code; }
+#detailLab .working { grid-area:math; padding:16px 20px; min-width:0; }
+.working h3 { margin:0 0 10px; font-size:18px; }
+#detailLab .stage { min-height:0; }
+#detailLab #plot { max-height:clamp(245px,36vh,390px); }
+#detailLab .chart-info { min-height:40px; padding-block:4px 9px; }
+#detailLab footer { padding-block:10px 14px; }
+#detailLab .transport { margin-top:8px; }
+#detailLab .lesson-head { justify-content:space-between; }
+#detailLab #desc { line-height:1.6; }
+#bridge p { margin:9px 0 0; color:#405471; font-size:15px; line-height:1.55; }
+#bridge .flow { gap:5px; }
+#bridge .flow div { font-size:14px; padding:9px 1px; }
+#bridge .flow b { font-size:16px; margin-top:2px; }
+#bridge > b { font-size:16px; color:#007667; margin-top:8px; }
+#bridge .insight { border-left:3px solid #e98f41; padding-left:10px; color:#93430e; }
+#metricBar { padding:12px 16px 0; display:flex; align-items:center; gap:4px; }
+#metricBar [aria-pressed=true] { background:#edf1ff; color:var(--blue); }
+#metricBar span { margin-left:auto; color:var(--muted); font-size:13px; }
+#bridge table { width:100%; border-collapse:collapse; font-size:16px; text-align:right; font-variant-numeric:tabular-nums; }
+#bridge th, #bridge td { padding:10px 8px; border-bottom:1px solid var(--line); }
+#bridge th:first-child { text-align:left; }
+#bridge thead { font-size:14px; color:var(--muted); background:#f3f6fc; }
+#bridge .lowest { font-weight:700; background:#e6f8f2; color:#006951; }
+@media(max-width:1000px) {
+  #panels article { padding:12px; }
+  #panels h3 { font-size:16px; }
+  #etaNote { font-size:13px; padding-block:0 8px; }
+  #bridge .flow div { font-size:12px; }
+  #bridge .flow b { font-size:14px; }
+}
+@media(max-width:860px) {
+  #detailLab { grid-template-columns:minmax(0,1fr); grid-template-areas:"chart" "lesson" "math" "code"; gap:12px; }
+  #detailLab #plot { max-height:340px; }
+  #detailLab .working { padding:14px; }
+  .story { gap:8px; }
+  .story span { order:3; width:100%; }
+}
+@media(max-width:800px) {
+  #panels article + article::before { right:calc(50% - 15px); top:-30px; line-height:28px; }
+  #panels article svg { overflow:hidden; }
+  #etaNote { margin:0; padding-inline:10px; }
+  #replaySum { font-size:13px; padding:6px; }
+  .story h2 { font-size:18px; }
+  #sumText { font-size:15px; }
+}
+@media(max-width:440px) {
+  #bridge th, #bridge td { font-size:13px; padding:8px 3px; }
+  #metricBar { padding:8px 8px 0; }
+  #metricBar button { padding:6px; font-size:14px; }
+  #metricBar span { font-size:12px; }
+  #bridge .flow { gap:2px; }
+  #bridge .flow b { font-size:12px; }
+  .story h2 { font-size:16px; }
+}
+#detailLab #desc, #detailLab #bridge { margin:0; }
+#explore { background:#edf1ff; color:#2649c7; margin-top:auto; font-size:15px; }
+#explore:hover { background:#dfe7ff; }
+#bridge p.insight { font-size:14px; }
+#cutTools { display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding:6px 14px; }
+#cutTools label { flex:1; min-width:130px; display:flex; align-items:center; gap:8px; }
+#cutRange { min-width:60px; flex:1; width:100%; accent-color:var(--blue); }
+#cutTools button, #pathMode { color:#2947bf; background:#eef2ff; padding:6px 10px; font-size:14px; }
+#bridge .growth { width:100%; max-height:205px; cursor:default; }
+#bridge .cutScore { display:flex; gap:8px; margin:8px 0; }
+#bridge .cutScore div { flex:1; background:#f2f6fb; border-radius:10px; padding:8px; text-align:center; }
+#bridge .cutScore b { font-size:17px; color:#253f99; }
+#bridge .growth .tree-node { cursor:pointer; }
+
+/* 小屏上把同主题的变体放在第二行，保留首行的返回和操作按钮。 */
+@media (max-width: 810px) {
+  nav.wrap { height:auto; flex-wrap:wrap; padding:8px 0; row-gap:6px; }
+  nav .labs { order:3; width:100%; margin:0; gap:0; justify-content:space-between; }
+  nav .labs a { flex:auto; text-align:center; white-space:nowrap; padding:9px 3px; }
+}
+#detailLab:has(#cutTools:not([hidden])) #plot { max-height:390px; }
+#detailLab:has(#cutTools:not([hidden])) .stage { flex:0 1 auto; }
+@media (prefers-reduced-motion: reduce) { #replaySum { display:none; } }

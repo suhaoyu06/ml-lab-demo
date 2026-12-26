@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ML Lab · K-Means</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="./" aria-label="ML Lab 全部实验">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#3855ed"/>
+            <path d="M9 24 16 11 27 22 9 24Z" stroke="#fff" stroke-width="1.7" fill="none"/>
+            <g fill="white">
+              <circle cx="9" cy="24" r="3.3"/><circle cx="16" cy="11" r="3.3"/><circle cx="27" cy="22" r="3.3"/>
+            </g>
+          </svg>
+          ML Lab <small>全部实验</small>
+        </a>
+        <button id="mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 4h10v6a5 5 0 0 1-10 0ZM7 6H3q0 6 4 6m10-6h4q0 6-4 6M12 15v5m-4 0h8"/>
+          </svg>
+          <span id="modeLabel">重心挑战</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <div class="heading">
+        <h1>K-Means 聚类</h1>
+        <div id="phases" aria-label="跳到本轮的算法步骤"></div>
+      </div>
+
+      <div class="lab">
+        <article id="chart" class="card">
+          <div class="toolbar">
+            <label class="dataset">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>
+              </svg>
+              <select id="data" aria-label="数据集">
+                <option>团状分布</option>
+                <option>双月牙</option>
+                <option>同心圆</option>
+              </select>
+            </label>
+            <label class="k">K =
+              <select id="k" aria-label="聚类中心数量 K">
+                <option>2</option>
+                <option selected>3</option>
+                <option>4</option>
+                <option>5</option>
+              </select>
+            </label>
+            <button id="regen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2.5 0 3.5-2 4.3-3.5M14 9c1-1.7 2-3 4-3h3m-3-3 3 3-3 3"/></svg>
+              换数据
+            </button>
+            <button id="init">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.2 7M4 5v5h5"/></svg>
+              重新选中心
+            </button>
+          </div>
+
+          <div class="stage">
+            <svg viewBox="0 0 600 362" id="plot" tabindex="0" role="group"
+              aria-label="聚类散点图。点击样本或使用左右方向键查看距离"></svg>
+          </div>
+          <div class="chart-info">
+            <label class="switch" id="regionsLabel">
+              <input type="checkbox" id="regions" checked>
+              <span></span>显示分区
+            </label>
+            <span id="hint"></span>
+            <button id="trace">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/>
+                <path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>
+              </svg>
+              追踪一个点
+            </button>
+            <button hidden id="switchPoint">查看换簇点</button>
+          </div>
+
+          <section hidden id="quiz" aria-label="重心挑战"></section>
+          <footer>
+            <div class="timeline">
+              <span id="round"></span>
+              <input aria-label="进度" type="range" id="time" min="0" value="0">
+              <span id="count"></span>
+            </div>
+            <div class="transport">
+              <span id="stats"></span>
+              <div class="playback">
+                <button id="back" aria-label="上一步" title="上一步">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7Z"/></svg>
+                </button>
+                <button id="play"></button>
+                <button id="next" aria-label="下一步" title="下一步">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7Z"/></svg>
+                </button>
+              </div>
+              <select aria-label="速度" id="speed">
+                <option>0.5×</option>
+                <option selected>1×</option>
+                <option>2×</option>
+              </select>
+            </div>
+          </footer>
+        </article>
+
+        <div class="guide">
+          <section class="card lesson">
+            <div class="lesson-head">
+              <h2 id="title"></h2>
+              <span id="steps"></span>
+            </div>
+            <p id="desc" aria-live="polite"></p>
+            <div id="math"></div>
+          </section>
+
+          <section class="console">
+            <div class="console-bar">
+              <button id="python" aria-pressed="true" aria-controls="src">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+                Python
+              </button>
+              <button id="watch" aria-pressed="false" aria-controls="variables">实时变量</button>
+              <button id="copy" title="复制完整 Python 代码">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>
+                </svg>
+                <span id="copyLabel">复制代码</span>
+              </button>
+            </div>
+            <div id="src" tabindex="0" aria-label="Python 对照代码"></div>
+            <div id="variables" hidden tabindex="0" aria-label="当前步骤的变量值"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script src="lesson.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

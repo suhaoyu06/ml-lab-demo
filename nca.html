@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ML Lab · NCA 近邻成分分析</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="geometry.css">
+  </head>
+  <body class="geometry">
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="./" aria-label="ML Lab 全部实验">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#3855ed"/>
+            <path d="M9 24 16 11 27 22 9 24Z" stroke="#fff" stroke-width="1.7" fill="none"/>
+            <g fill="white">
+              <circle cx="9" cy="24" r="3.3"/><circle cx="16" cy="11" r="3.3"/><circle cx="27" cy="22" r="3.3"/>
+            </g>
+          </svg>
+          ML Lab <small>全部实验</small>
+        </a>
+        <button id="mode">回到起点</button>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <h1>NCA 近邻成分分析</h1>
+        <select id="scene" aria-label="切换数据"><option>横向干扰</option><option>斜向干扰</option><option>四团样本</option></select>
+      </div>
+      <div class="workbench">
+        <article class="card board">
+          <div class="summary"><h2>不改标签，能让同类更容易成为邻居吗？</h2></div>
+          <div class="key"><b>● 蓝类</b><b>▲ 橙类</b><span id="key"></span></div>
+          <svg id="plane" viewBox="0 0 620 400" tabindex="0" role="group" aria-label="不改标签，能让同类更容易成为邻居吗？"></svg>
+          <div class="controls">
+            <label class="slider">学习步数<input id="adjust" type="range" min="0" step="1"><output id="amount"></output></label>
+            <div class="actions"><button id="backStep">退一步</button><button id="nextStep" class="mainAction">学一步</button><button id="original" aria-pressed="false">对照起点</button></div>
+          </div>
+        </article>
+        <section class="card inspector">
+          <div class="summary"><h2 id="headline"></h2></div>
+          <p id="message" aria-live="polite"></p>
+          <div id="metrics"></div>
+          <div id="detail"></div>
+          <div id="focus"></div>
+          <div class="actions"><button id="demo" class="mainAction">播放演示</button><button id="tip"></button></div>
+        </section>
+        <section class="card calculation">
+          <h2>同类邻居的概率怎么算？</h2>
+          <div id="formula"></div>
+        </section>
+          <section class="console">
+            <div class="console-bar">
+              <button id="python" aria-pressed="true" aria-controls="src">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+                Python
+              </button>
+              <button id="watch" aria-pressed="false" aria-controls="variables">实时变量</button>
+              <button id="copy" title="复制完整 Python 代码">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>
+                </svg>
+                <span id="copyLabel">复制代码</span>
+              </button>
+            </div>
+            <div id="src" tabindex="0" aria-label="Python 对照代码"></div>
+            <div id="variables" hidden tabindex="0" aria-label="当前步骤的变量值"></div>
+          </section>
+      </div>
+    </main>
+    <script src="lesson.js"></script>
+    <script src="geometry.js"></script>
+    <script src="nca.js"></script>
+  </body>
+</html>

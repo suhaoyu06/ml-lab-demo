@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ML Lab · GBDT</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="boost" data-model="gbdt">
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="./" aria-label="ML Lab 全部实验">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#3855ed"/>
+            <path d="M9 24 16 11 27 22 9 24Z" stroke="#fff" stroke-width="1.7" fill="none"/>
+            <g fill="white">
+              <circle cx="9" cy="24" r="3.3"/><circle cx="16" cy="11" r="3.3"/><circle cx="27" cy="22" r="3.3"/>
+            </g>
+          </svg>
+          ML Lab <small>全部实验</small>
+        </a>
+        <button id="compare" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 6l5 6 5 1 5 4M6 6l5 2h5l5 2"/></svg>
+          <span id="compareLabel">对比学习率</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <div class="heading">
+        <h1>GBDT 梯度提升树</h1>
+        <button id="viewMode">查看单棵树与 Python →</button>
+      </div>
+      <div id="settings" class="card">
+          <div class="toolbar">
+            <label class="dataset">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>
+              </svg>
+              <select id="data" aria-label="数据集">
+                <option>阶梯数据</option>
+                <option>起伏波形</option>
+                <option>弯曲趋势</option>
+              </select>
+            </label>
+            <label>学习率
+              <select id="rate" aria-label="学习率">
+                <option>0.1</option>
+                <option>0.3</option>
+                <option selected>0.5</option>
+                <option>0.8</option>
+                <option>1</option>
+              </select>
+            </label>
+            <label>树深
+              <select id="depth" aria-label="最大树深">
+                <option>1</option>
+                <option selected>2</option>
+              </select>
+            </label>
+            <label>树数
+              <select id="trees" aria-label="回归树数量">
+                <option>1</option>
+                <option>3</option>
+                <option selected>5</option>
+                <option>10</option>
+              </select>
+            </label>
+          </div>
+          <div id="etaNote"></div>
+      </div>
+      <section id="overview">
+        <div class="story">
+          <h2>每棵新树都学上一轮还差多少</h2>
+          <span>旧预测 ＋ 学习率 × 新树的输出 ＝ 新预测</span>
+          <button id="replaySum">↻ 重看相加</button>
+        </div>
+        <div id="panels"></div>
+        <div class="sample-line">
+          <label>跟踪样本 <select id="track" aria-label="总览跟踪样本"></select></label>
+          <span id="sumText"></span>
+        </div>
+        <div class="card ensemble">
+          <div class="runline">
+            <strong id="iteration"></strong>
+            <div>
+              <button id="prevTree">← 上一棵</button>
+              <button id="runTrees">连续演示</button>
+              <button id="nextTree">加下一棵 →</button>
+            </div>
+          </div>
+          <div id="terms" aria-label="点击任意一棵树回看这一轮"></div>
+          <div id="outcome" aria-live="polite"></div>
+        </div>
+      </section>
+      <div id="detailSteps">
+        <div id="phases" aria-label="跳到本轮的算法步骤"></div>
+      </div>
+
+      <div class="lab" id="detailLab">
+        <article id="chart" class="card">
+          <div id="metricBar" hidden>
+            <button id="training">训练集</button>
+            <button id="validation">验证集</button>
+            <span>均方误差 · 越低越好</span>
+          </div>
+          <div class="stage">
+            <svg viewBox="0 0 600 362" id="plot" tabindex="0" role="group"
+              aria-label="梯度提升回归实验。点击图表或使用左右方向键选择样本"></svg>
+          </div>
+          <div id="cutTools" hidden>
+            <label>试切 <input id="cutRange" type="range" step="1" aria-label="移动切口"></label>
+            <button id="scanCuts">逐个试切</button>
+            <button id="undoCut">撤回一刀</button>
+          </div>
+          <div class="chart-info">
+            <label class="sample-picker">样本
+              <select id="sample" aria-label="查看样本"></select>
+            </label>
+            <span id="hint"></span>
+          </div>
+
+          <footer>
+            <div class="timeline">
+              <span id="round"></span>
+              <input aria-label="进度" type="range" id="time" min="0" value="0">
+              <span id="count"></span>
+            </div>
+            <div class="transport">
+              <span id="stats"></span>
+              <div class="playback">
+                <button id="back" aria-label="上一步" title="上一步">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7Z"/></svg>
+                </button>
+                <button id="play"></button>
+                <button id="next" aria-label="下一步" title="下一步">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7Z"/></svg>
+                </button>
+              </div>
+              <select aria-label="速度" id="speed">
+                <option>0.5×</option>
+                <option selected>1×</option>
+                <option>2×</option>
+              </select>
+            </div>
+          </footer>
+        </article>
+
+        <section class="card lesson">
+          <div class="lesson-head">
+            <h2 id="title"></h2>
+            <span id="steps"></span>
+          </div>
+          <p id="desc" aria-live="polite"></p>
+          <div id="bridge"></div>
+          <button id="pathMode" hidden>查看样本路径</button>
+          <button id="explore"></button>
+        </section>
+
+        <section class="card working">
+          <h3 id="mathLabel">代入数字算一遍</h3>
+          <div id="math"></div>
+        </section>
+        <section class="console">
+          <div class="console-bar">
+            <button id="python" aria-pressed="true" aria-controls="src">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+              Python
+            </button>
+            <button id="watch" aria-pressed="false" aria-controls="variables">实时变量</button>
+            <button id="copy" title="复制完整 Python 代码">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>
+              </svg>
+              <span id="copyLabel">复制代码</span>
+            </button>
+          </div>
+          <div id="src" tabindex="0" aria-label="Python 对照代码"></div>
+          <div id="variables" hidden tabindex="0" aria-label="当前步骤的变量值"></div>
+        </section>
+      </div>
+    </main>
+    <script src="lesson.js"></script>
+    <script src="gbdt.js"></script>
+  </body>
+</html>

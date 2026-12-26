@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="用 17 个交互实验认识经典机器学习算法。拖动数据、调整参数，观察模型如何做出预测。">
+    <title>ML Lab · 机器学习实验室</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="labs.css">
+  </head>
+  <body class="catalog" id="top">
+    <header>
+      <nav class="wrap" aria-label="跳到模型分组">
+        <a class="brand" href="#top" aria-label="ML Lab 返回页首">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#3855ed"/>
+            <path d="M9 24 16 11 27 22 9 24Z" stroke="#fff" stroke-width="1.7" fill="none"/>
+            <g fill="white">
+              <circle cx="9" cy="24" r="3.3"/><circle cx="16" cy="11" r="3.3"/><circle cx="27" cy="22" r="3.3"/>
+            </g>
+          </svg>
+          ML Lab
+        </a>
+        <div class="sections">
+          <a href="#classic">监督学习</a>
+          <a href="#ensemble">集成学习</a>
+          <a href="#projection">降维与度量</a>
+          <a href="#clusters">聚类</a>
+          <a href="#networks">神经网络</a>
+        </div>
+      </nav>
+    </header>
+    <main class="wrap" aria-label="机器学习实验室">
+      <section id="classic" aria-labelledby="classic-title">
+        <h2 id="classic-title">经典监督学习</h2>
+        <div class="shelf">
+          <article class="card">
+            <a class="entry" href="linear.html">
+              <h3>线性回归 <small>Linear Regression</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>找一条直线，让预测误差的平方和最小。</p>
+            </a>
+          </article>
+          <article class="card">
+            <a class="entry" href="logistic.html">
+              <h3>逻辑回归 <small>Logistic Regression</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>把分数映射成概率，再用阈值决定类别。</p>
+            </a>
+          </article>
+          <article class="card">
+            <a class="entry" href="knn.html">
+              <h3>K 近邻 <small>KNN</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>找最近的 K 个邻居，分类看投票，回归取平均。</p>
+            </a>
+          </article>
+          <article class="card">
+            <a class="entry" href="tree.html">
+              <h3>决策树 <small>Decision Tree</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>每次问一个问题，把样本逐步分开。</p>
+            </a>
+          </article>
+          <article class="card">
+            <a class="entry" href="svm.html">
+              <h3>支持向量机 <small>SVM</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>找到两类样本之间间隔最宽的分界线。</p>
+            </a>
+          </article>
+          <article class="card">
+            <a class="entry" href="nb.html">
+              <h3>朴素贝叶斯 <small>Naive Bayes</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>假设同类中的各条线索相互独立，合起来判断类别。</p>
+            </a>
+          </article>
+        </div>
+      </section>
+      <section id="ensemble" aria-labelledby="ensemble-title">
+        <h2 id="ensemble-title">集成学习</h2>
+        <div class="shelf">
+          <article class="card">
+            <a class="entry" href="forest.html">
+              <h3>随机森林 <small>Random Forest</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>每棵树用不同的样本和特征做判断，最后一起投票。</p>
+            </a>
+          </article>
+          <article class="card">
+            <a class="entry" href="gbdt.html">
+              <h3>提升法 <small>Boosting</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>后一棵树接着纠正前面的偏差，逐轮改善预测。</p>
+            </a>
+          </article>
+        </div>
+      </section>
+      <section id="projection" aria-labelledby="projection-title">
+        <h2 id="projection-title">降维与度量学习</h2>
+        <div class="shelf">
+          <article class="card">
+            <a class="entry" href="pca.html">
+              <h3>主成分分析 <small>PCA</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>只留一条轴，让点在轴上的投影尽量分散。</p>
+            </a>
+          </article>
+          <article class="card">
+            <a class="entry" href="lda.html">
+              <h3>线性判别分析 <small>LDA</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>选一个方向，让同类更集中、异类更分开。</p>
+            </a>
+          </article>
+          <article class="card">
+            <a class="entry" href="nca.html">
+              <h3>近邻成分分析 <small>NCA</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>学会怎样量距离，让同类更容易成为近邻。</p>
+            </a>
+          </article>
+        </div>
+      </section>
+      <section id="clusters" aria-labelledby="clusters-title">
+        <h2 id="clusters-title">聚类</h2>
+        <div class="shelf">
+          <article class="card">
+            <a class="entry" href="kmeans.html">
+              <h3>K 均值 <small>K-Means</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>按最近中心分组，再用组内均值更新中心。</p>
+            </a>
+          </article>
+          <article class="card">
+            <a class="entry" href="dbscan.html">
+              <h3>密度聚类 <small>DBSCAN</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>从密集的点向外扩展，孤立的点留作噪声。</p>
+            </a>
+          </article>
+          <article class="card">
+            <a class="entry" href="gmm.html">
+              <h3>高斯混合模型 <small>GMM</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>用重叠的钟形曲线估计每个点的归属概率。</p>
+            </a>
+          </article>
+        </div>
+      </section>
+      <section id="networks" aria-labelledby="networks-title">
+        <h2 id="networks-title">神经网络</h2>
+        <div class="shelf">
+          <article class="card">
+            <a class="entry" href="bp.html">
+              <h3>多层感知机 <small>MLP</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>逐层组合输入，再按误差反向调整权重。</p>
+            </a>
+          </article>
+          <article class="card">
+            <a class="entry" href="cnn.html">
+              <h3>卷积神经网络 <small>CNN</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>用同一组滤镜扫描图像，识别局部特征。</p>
+            </a>
+          </article>
+          <article class="card">
+            <a class="entry" href="rnn.html">
+              <h3>循环神经网络 <small>RNN</small></h3>
+              <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
+              <p>一步步读入序列，把上一步的记忆带到下一步。</p>
+            </a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script src="lesson.js"></script>
+    <script src="labs.js"></script>
+  </body>
+</html>

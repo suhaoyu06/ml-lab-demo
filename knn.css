@@ -1,0 +1,73 @@
+.neighborGrid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px; }
+.knn .card { padding:20px; min-width:0; }
+.knn h2 { font-size:21px; margin:0; }
+.knn p { line-height:1.65; color:#415578; margin:8px 0; }
+.tools,.legend,.ends,.row,#knob,#sizes,#mission { display:flex; align-items:center; gap:10px; }
+.tools,.legend,#mission { flex-wrap:wrap; }
+.tools select,.tools button,.row button { border:1px solid var(--line); padding:7px 10px; }
+.tools label { margin-left:auto; }
+.tools input { accent-color:var(--blue); }
+.legend { margin:15px 0 4px; gap:18px; font-weight:650; }
+#coords { margin-left:auto; font:14px var(--ui); }
+.knn .zero { color:#254fc7; }
+.knn .one { color:#b64911; }
+#map { width:100%; display:block; max-height:clamp(305px,48vh,490px); touch-action:none; cursor:crosshair; font-size:15px; text-anchor:middle; color:var(--muted); }
+#map text:not([fill]) { fill:currentColor; }
+#mapNote,#pollNote,#nearInfo { font-size:14px; color:var(--muted); }
+#knob,#mission,.row { border-top:1px solid var(--line); padding-top:14px; margin-top:12px; justify-content:space-between; }
+#sizes { gap:5px; }
+#sizes button,#polls button { border-color:var(--line); }
+#sizes [aria-pressed=true],#polls [aria-pressed=true] { background:#eef2ff; color:#2846c7; border-color:#526fea; }
+.knn .primary { background:var(--blue); color:white; }
+.verdict { display:flex; flex-direction:column; gap:12px; }
+#reading h2 { font-size:25px; }
+#reading h2 span { margin-left:8px; }
+#reading p { font-size:16px; }
+.votes { background:#eb7832; height:12px; border-radius:12px; overflow:hidden; margin:14px 0 7px; }
+.votes span { display:block; height:100%; background:#365de6; }
+.ends { justify-content:space-between; }
+#ranks { font-size:14px; font-variant-numeric:tabular-nums; }
+#ranks .ends { color:var(--muted); margin-bottom:5px; }
+#ranks button { display:grid; grid-template-columns:23px 56px minmax(22px,1fr) 55px 52px; width:100%; padding:6px; text-align:left; }
+#ranks i { background:linear-gradient(to right,currentColor var(--len),#e2e8f2 var(--len)); height:7px; border-radius:6px; opacity:.8; }
+#ranks button:last-child { border-top:1px dashed #8597b9; border-radius:0; }
+#ranks [aria-pressed=true] { background:#f0f4ff; border-color:#adc0ee; }
+#ranks small { color:#596982; }
+.row { margin-top:auto; }
+#testK { background:#edf2ff; color:#2544c4; min-height:42px; }
+#ranks { max-height:355px; overflow:auto; scrollbar-width:thin; }
+#ranks .unsorted { display:grid; grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:3px; }
+#ranks .unsorted button { display:flex; font-size:13px; justify-content:space-between; padding:6px 4px; border-radius:7px; border:1px solid var(--line); }
+#ranks .unsorted [aria-pressed=true] { border-color:var(--blue); }
+@media(min-width:981px) {
+  #ranks:has(> button:nth-of-type(10)) button { padding-block:2px; }
+}
+#nearInfo { background:#f3f6fc; padding:12px; border-radius:10px; }
+#nearInfo:empty { display:none; }
+.sweep,#notes { margin-top:16px; }
+#polls { display:grid; grid-template-columns:repeat(6,1fr); gap:9px; margin:14px 0; }
+#polls button { flex-direction:column; padding:8px 3px; gap:2px; }
+#polls small { color:var(--muted); }
+#notes { margin-bottom:30px; }
+#notes .console { min-height:300px; }
+.equationLine { margin:14px 0; background:#eef3ff; color:#2646bc; font:600 16px/1.6 var(--ui); padding:15px; border-radius:10px; }
+@media(max-width:980px) {
+  .neighborGrid { grid-template-columns:minmax(0,1fr); }
+  #map { max-height:430px; }
+}
+@media(max-width:600px) {
+  .knn .card { padding:12px; }
+  .knn .heading { flex-wrap:wrap; }
+  .tools,.legend { font-size:13px; gap:6px; }
+  .tools label { margin-left:0; }
+  .tools select,.tools button { padding:6px; }
+  #sizes button { padding:7px 8px; }
+  #knob { flex-wrap:wrap; }
+  #polls { grid-template-columns:repeat(3,1fr); }
+  #coords { font-size:12px; }
+  #ranks button { grid-template-columns:18px 50px minmax(20px,1fr) 42px 41px; gap:5px; }
+  #map { font-size:19px; }
+  #map text[font-size] { font-size:18px; }
+  .knn h2 { font-size:18px; }
+  .row button { padding:7px; font-size:14px; }
+}

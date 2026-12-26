@@ -1,0 +1,54 @@
+.geometry main { padding-bottom:28px; }
+.geometry .heading select,.geometry .actions button { padding:9px 13px; border:1px solid #ced9ec; }
+.geometry .heading select { background:white; }
+.workbench { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px; }
+.workbench .card { padding:20px; min-width:0; }
+.workbench h2 { font-size:clamp(18px,1.5vw,23px); line-height:1.4; }
+.workbench p { font-size:16px; color:#3d5476; line-height:1.65; }
+.workbench p, .workbench h2, #focus { text-wrap:pretty; }
+.geometry .workbench .calculation p { text-align:left; }
+.workbench .board,.inspector { display:flex; flex-direction:column; gap:13px; }
+.geometry .key,.geometry .actions,.slider { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.geometry .key { font-size:14px; color:#506682; }
+.geometry .key b:first-child { color:#265ad8; }
+.geometry .key b+b { color:#b34b11; }
+.geometry .key span { margin-left:auto; }
+#plane,.mini { display:block; width:100%; border-radius:12px; overflow:hidden; }
+#plane { margin:auto; max-height:clamp(300px,46vh,495px); }
+#plane [data-idx],.mini [data-idx] { cursor:pointer; }
+.geometry:has(#optimal) #plane { touch-action:none; cursor:crosshair; }
+.controls,.inspector>.actions { margin-top:auto; padding-top:14px; border-top:1px solid var(--line); }
+.slider { font-weight:600; margin-bottom:13px; }
+.slider input { width:100%; min-width:65px; flex:1; accent-color:var(--blue); }
+.slider output { color:#2444c6; font-variant-numeric:tabular-nums; min-width:62px; text-align:right; }
+.geometry .actions button { font-size:14px; flex:auto; }
+.geometry .actions .mainAction { background:var(--blue); color:white; border-color:transparent; }
+.geometry .actions .mainAction:hover { background:#2141c5; }
+.geometry .actions [aria-pressed=true] { background:#e7edff; color:var(--blue); }
+#metrics { display:flex; gap:6px; }
+#metrics div { flex:1; background:#f2f6fc; padding:10px 2px; text-align:center; border-radius:10px; font-size:14px; color:#496082; }
+#metrics strong { display:block; font-size:19px; color:var(--ink); font-variant-numeric:tabular-nums; }
+#metrics div:last-child { background:#edf0ff; }
+#metrics div:last-child strong { color:#2948c3; }
+#focus { border-left:3px solid #008676; background:#edf9f6; color:#115c55; padding:11px 14px; line-height:1.65; }
+#detail { color:var(--muted); font-size:14px; }
+#detail .mini { max-height:240px; margin:5px auto; }
+#formula div { margin:18px 0; padding:18px; background:#f1f4ff; color:#233c78; font-size:17px; border-radius:12px; line-height:1.9; overflow-wrap:anywhere; }
+#formula b { color:#2f4fcf; }
+.workbench .console { min-height:290px; }
+@media(max-width:960px) {
+ .workbench { grid-template-columns:minmax(0,1fr); gap:12px; }
+ .workbench .console { min-height:0; }
+}
+@media(max-width:620px) {
+ .geometry .heading { flex-wrap:wrap; gap:8px; }
+ .geometry .heading select { font-size:13px; padding:7px; }
+ .workbench .card { padding:13px; gap:9px; }
+ .geometry .actions { gap:6px; }
+ .geometry .actions button { font-size:13px; padding:9px 7px; }
+ .geometry .key,#metrics div { font-size:13px; }
+ .geometry .key span { margin-left:0; }
+ #metrics strong { font-size:16px; }
+ .workbench p,.slider { font-size:15px; }
+ #formula div { font-size:15px; padding:10px; }
+}

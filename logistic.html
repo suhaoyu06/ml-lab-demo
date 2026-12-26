@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ML Lab · 逻辑回归</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="logistic.css">
+  </head>
+  <body class="logistic">
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="./" aria-label="ML Lab 全部实验">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#3855ed"/>
+            <path d="M9 24 16 11 27 22 9 24Z" stroke="#fff" stroke-width="1.7" fill="none"/>
+            <g fill="white">
+              <circle cx="9" cy="24" r="3.3"/><circle cx="16" cy="11" r="3.3"/><circle cx="27" cy="22" r="3.3"/>
+            </g>
+          </svg>
+          ML Lab <small>全部实验</small>
+        </a>
+        <button id="mode">手动调曲线</button>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <h1>逻辑回归</h1>
+        <div class="choices">
+          <select id="scene" aria-label="烘烤场景">
+            <option>是否烤焦 · 清晰分界</option><option selected>是否烤焦 · 有例外</option><option>是否刚好 · 两头都不行</option>
+          </select>
+          <label>学习率 <select id="eta"><option>0.2</option><option selected>0.8</option><option>2</option></select></label>
+          <button id="reset">重置</button>
+        </div>
+      </div>
+      <div class="baking">
+        <article class="card oven">
+          <div class="question"><h2 id="question"></h2><small>21 次模拟烘烤</small></div>
+          <div class="key"><span id="yes"></span><span id="no"></span><span>━ 预测概率</span><span>┄ 分类阈值</span></div>
+          <svg id="curve" viewBox="0 0 650 350" tabindex="0" role="group" aria-label="横轴为分钟，纵轴为概率。点图选样本，左右键切换"></svg>
+          <div class="threshold">
+            <label for="cutoff">分类阈值 <b id="cutLabel"></b></label>
+            <input type="range" min="10" max="90" step="5" value="50" id="cutoff">
+            <button id="half">恢复 50%</button>
+          </div>
+          <div id="counts"></div>
+          <div id="trainingBox">
+            <div class="controls">
+              <button id="undo">退一步</button><button id="stepOnce">学一步</button><button id="run" class="primary">连续训练</button>
+              <label><input id="preview" type="checkbox"> 预览下一步</label>
+            </div>
+            <label class="progressLine"><b id="epoch"></b><input id="history" type="range" min="0" max="30" value="0" aria-label="训练步数"></label>
+          </div>
+          <div id="manual" hidden>
+            <div id="weights"></div>
+            <div class="controls"><button id="cancelEdit">放弃调整</button><button id="applyEdit" class="primary">从这条曲线开始训练</button></div>
+          </div>
+        </article>
+        <section class="card monitor">
+          <div class="question"><h2 id="diagnosis"></h2><select id="inspect" aria-label="挑一次烘烤"></select></div>
+          <div id="probability"></div>
+          <p id="decision" aria-live="polite"></p>
+          <button id="flip">只改阈值，试着改判</button>
+          <div id="risk"></div>
+          <div class="question"><b>全体平均损失</b><strong id="loss"></strong></div>
+          <svg id="lossChart" viewBox="0 0 400 98" role="img" aria-label="损失随训练变化，越低越好"></svg>
+          <p id="advice"></p>
+          <button id="expand" hidden></button>
+          <div id="direction"></div>
+        </section>
+      </div>
+      <div class="card mechanics">
+        <h2>曲线为什么往这里动？</h2>
+        <p id="forceHint">每根柱子代表一次烘烤对斜率的更新方向。向上让斜率增大，向下让它减小。点击柱子，查看这一行的计算。</p>
+        <svg id="pushes" viewBox="0 0 840 126" role="img" aria-label="各样本对斜率的负梯度贡献"></svg>
+        <p id="sampleMath"></p>
+        <div id="forces"></div>
+        <p id="pull"></p>
+      </div>
+      <div class="baking">
+        <section class="card equations">
+          <div id="phases"></div>
+          <div id="reason"></div>
+        </section>
+          <section class="console">
+            <div class="console-bar">
+              <button id="python" aria-pressed="true" aria-controls="src">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+                Python
+              </button>
+              <button id="watch" aria-pressed="false" aria-controls="variables">实时变量</button>
+              <button id="copy" title="复制完整 Python 代码">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>
+                </svg>
+                <span id="copyLabel">复制代码</span>
+              </button>
+            </div>
+            <div id="src" tabindex="0" aria-label="Python 对照代码"></div>
+            <div id="variables" hidden tabindex="0" aria-label="当前步骤的变量值"></div>
+          </section>
+      </div>
+    </main>
+    <script src="lesson.js"></script>
+    <script src="logistic.js"></script>
+  </body>
+</html>

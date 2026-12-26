@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ML Lab · K 近邻</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="knn.css">
+  </head>
+  <body class="knn" data-model="knn">
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="./" aria-label="ML Lab 全部实验">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#3855ed"/>
+            <path d="M9 24 16 11 27 22 9 24Z" stroke="#fff" stroke-width="1.7" fill="none"/>
+            <g fill="white">
+              <circle cx="9" cy="24" r="3.3"/><circle cx="16" cy="11" r="3.3"/><circle cx="27" cy="22" r="3.3"/>
+            </g>
+          </svg>
+          ML Lab <small>全部实验</small>
+        </a>
+        <button id="mode">边界挑战</button>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <h1>K 近邻分类</h1>
+        <div id="phases" aria-label="查看分类步骤"></div>
+      </div>
+      <div class="neighborGrid">
+        <article class="card atlas">
+          <div class="tools">
+            <select id="scene" aria-label="样本分布">
+              <option>落单的蓝点</option><option>交错边界</option><option>内外两圈</option><option>随机分布</option>
+            </select>
+            <button id="shuffle" hidden>换一批</button>
+            <select id="metric" aria-label="距离算法"><option>欧氏距离</option><option>曼哈顿距离</option></select>
+            <label><input id="paint" type="checkbox" checked> 分类底色</label>
+            <button id="home">复位</button>
+          </div>
+          <div class="legend"><span class="zero">● 蓝类</span><span class="one">▲ 橙类</span><span>✦ 待分类点 Q</span><span id="coords"></span></div>
+          <svg id="map" viewBox="0 0 620 416" tabindex="0" role="group" aria-label="点击或拖动查询点，方向键微调"></svg>
+          <p id="mapNote"></p>
+          <div id="knob"><b>邻居数 K</b><div id="sizes"></div></div>
+          <div id="mission" hidden>
+            <strong>找一处让 3 个邻居和 9 个邻居投出不同结果的位置。</strong>
+            <button id="checkPoint" class="primary">提交位置</button>
+          </div>
+        </article>
+        <section class="card verdict">
+          <div id="reading" aria-live="polite"></div>
+          <div id="ranks"></div>
+          <div id="nearInfo"></div>
+          <button id="testK"></button>
+          <div class="row" id="transport">
+            <button id="prev">上一步</button><button id="animate" class="primary">分步演示</button><button id="forward">下一步</button>
+          </div>
+        </section>
+      </div>
+      <section class="card sweep" id="sweep">
+        <h2>同一个点，多问几个邻居会改判吗？</h2>
+        <div id="polls"></div><p id="pollNote"></p>
+      </section>
+      <div class="neighborGrid" id="notes">
+        <section class="card method"><h2 id="why"></h2><div id="calc"></div></section>
+          <section class="console">
+            <div class="console-bar">
+              <button id="python" aria-pressed="true" aria-controls="src">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+                Python
+              </button>
+              <button id="watch" aria-pressed="false" aria-controls="variables">实时变量</button>
+              <button id="copy" title="复制完整 Python 代码">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>
+                </svg>
+                <span id="copyLabel">复制代码</span>
+              </button>
+            </div>
+            <div id="src" tabindex="0" aria-label="Python 对照代码"></div>
+            <div id="variables" hidden tabindex="0" aria-label="当前步骤的变量值"></div>
+          </section>
+      </div>
+    </main>
+    <script src="lesson.js"></script>
+    <script src="knn.js"></script>
+  </body>
+</html>

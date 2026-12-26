@@ -1,0 +1,69 @@
+.baking { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:16px; }
+.logistic .card { padding:20px; min-width:0; }
+.logistic .heading,.choices,.question,.controls,.threshold,#counts,.progressLine,.key,#weights label { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.question,.threshold,#counts,.progressLine { justify-content:space-between; }
+.logistic h2 { font-size:21px; }
+.logistic select,.choices button,.oven button,.monitor button { padding:7px 10px; border:1px solid var(--line); }
+.question small,#risk,#advice,.key,#counts,.controls label { color:var(--muted); font-size:14px; }
+.key { margin:12px 0 3px; font-weight:600; }
+.key span:nth-child(3),.threshold b,#loss { color:#304ed8; }
+#yes,.key span:last-child { color:#ab4d13; }
+#no { color:#00776b; }
+#curve,#lossChart { width:100%; display:block; }
+#curve { cursor:crosshair; max-height:385px; }
+#lossChart { max-height:115px; }
+.oven { display:flex; flex-direction:column; }
+#trainingBox,#manual { margin-top:auto; }
+.threshold { margin:6px 0; }
+.logistic input[type=range] { flex:1; min-width:72px; width:100%; accent-color:#365de6; }
+.threshold button { font-size:13px; }
+#counts { padding:8px 0 12px; border-bottom:1px solid var(--line); }
+#counts b { color:var(--ink); }
+#counts span:last-child { color:#ad3547; }
+.controls,.progressLine,#weights label { margin-top:14px; }
+.controls label { margin-left:auto; }
+.controls .primary { background:var(--blue); color:white; }
+.monitor { display:flex; flex-direction:column; gap:10px; }
+#probability { display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:6px; }
+#probability div { text-align:center; font-size:14px; color:#485a76; background:#f2f6fc; border-radius:10px; padding:10px 0; }
+#probability strong { display:block; font-size:19px; color:var(--ink); }
+#probability div:first-child { background:#edf1ff; }
+#probability div:first-child strong { color:#2743bf; }
+#decision { line-height:1.65; font-size:16px; }
+#risk { border-bottom:1px solid var(--line); padding-bottom:14px; }
+#flip,#expand { background:#eef2ff; color:#2647c3; }
+#expand { margin-top:auto; }
+.mechanics { margin:16px 0; }
+#direction { background:#f0f4ff; color:#2543a3; padding:10px 12px; border-radius:10px; margin-top:auto; font-size:15px; }
+#pushes { display:block; width:100%; max-height:180px; cursor:pointer; }
+#sampleMath { font-weight:600; color:#2944ad; }
+#forceHint { color:var(--muted); margin:8px 0; }
+#forces { display:flex; gap:12px; margin:10px 0; }
+#forces > div { flex:1; padding:14px; background:#f3f6fc; border-radius:10px; }
+#forces strong { color:#2446ce; margin-left:12px; }
+#forces small { display:block; color:#485c7a; font-size:14px; }
+#forces div div { font:14px/1.6 var(--ui); margin-top:6px; }
+#pull,.equations p { color:#405574; line-height:1.7; }
+.equations #phases { justify-content:space-between; }
+#reason div { padding:16px; font:16px/1.8 var(--ui); background:#eef2ff; color:#2944ad; margin-top:14px; border-radius:12px; }
+.logistic .console { min-height:328px; }
+.logistic main { padding-bottom:32px; }
+@media(max-width:1050px){
+  .baking { grid-template-columns:minmax(0,1fr); }
+  #curve { max-height:365px; }
+  #forces { flex-wrap:wrap; }
+  #forces > div { min-width:min(235px,100%); }
+}
+@media(max-width:620px) {
+  .logistic .card { padding:12px; }
+  .logistic h2 { font-size:18px; }
+  .choices,.controls,.threshold,.key,#counts { gap:7px; font-size:13px; }
+  .logistic select,.choices button,.oven button { font-size:13px; padding:7px; }
+  .controls label { margin-left:0; }
+  #probability strong { font-size:15px; }
+  #curve text { font-size:18px; }
+  #pushes text { font-size:22px; }
+  #pushes { min-height:78px; }
+  .logistic .console { min-height:0; }
+  #reason div { font-size:14px; padding:10px; }
+}

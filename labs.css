@@ -1,0 +1,90 @@
+.catalog .wrap {width:min(1216px,93%)}
+.catalog header {position:sticky; top:0; z-index:2}
+.catalog nav {justify-content:space-between}
+.sections {display:flex; gap:clamp(16px,3.1vw,44px)}
+.sections a {
+  text-decoration:none; color:#50617c; font-weight:570;
+  line-height:42px; white-space:nowrap; position:relative
+}
+.sections a:hover,.sections a[aria-current] {color:var(--blue)}
+.sections a[aria-current]::after {
+  content:""; position:absolute; left:0; right:0; bottom:0;
+  height:2px; background:currentColor; border-radius:4px
+}
+.catalog main {padding-bottom:52px}
+.catalog section {padding-top:32px; scroll-margin-top:68px}
+.catalog h2 {font-size:23px; letter-spacing:-.02em; margin-bottom:15px}
+.shelf {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+.shelf:has(>:only-child),.shelf:has(>:nth-child(2):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
+.shelf article {
+  display:flex; flex-direction:column; position:relative; padding:19px 20px 18px;
+  transition:border-color .18s,box-shadow .18s
+}
+.shelf article:hover,.shelf article:focus-within {border-color:#a9baf9; box-shadow:0 4px 15px #253e8710}
+.shelf a {color:inherit; text-decoration:none}
+.entry::after {content:""; position:absolute; inset:0; border-radius:18px}
+.entry:focus-visible {outline:none}
+.entry:focus-visible::after {outline:3px solid #7996ff}
+.shelf h3 {font-size:19px; line-height:1.4; margin:0; display:flex; gap:10px; align-items:baseline}
+.shelf h3::after {
+  content:""; margin-left:auto; flex:none; align-self:center; width:17px; height:17px;
+  background:currentColor; color:#8395b4;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 16L16 4M5 4h11v11' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.9'/%3E%3C/svg%3E") center/contain no-repeat
+}
+.entry:hover h3,.entry:hover h3::after,.entry:focus-visible h3 {color:var(--blue)}
+.shelf small {font-size:14px; font-weight:500; color:#60728e}
+.shelf svg {
+  display:block; border-radius:11px; width:100%; height:clamp(124px,10.5vw,146px);
+  margin:14px 0 12px; background:#f5f8fe
+}
+.shelf p {color:#425571; font-size:15px; line-height:1.62; text-wrap:pretty}
+.variants {display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; padding-top:12px}
+.variants a {
+  position:relative; font-size:13px; font-weight:600; border-radius:7px;
+  background:#eff3ff; color:#3453bb; padding:6px 11px
+}
+.variants a:hover,.variants a:focus-visible {color:#fff; background:var(--blue)}
+@media (max-width:1020px) {
+  .shelf {grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+  .shelf article {padding:16px}
+}
+@media (min-width:681px) and (max-width:1020px) {
+  .shelf:has(>:nth-child(3):last-child) {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .shelf:has(>:nth-child(3):last-child) h3 {flex-wrap:wrap; gap:4px 8px; font-size:17px}
+  .shelf:has(>:nth-child(3):last-child) h3::after {display:none}
+  .shelf:has(>:nth-child(3):last-child) svg {height:105px}
+}
+@media (max-width:810px) {
+  .catalog nav {height:60px; padding:0}
+  .catalog section {scroll-margin-top:60px}
+  .sections {font-size:14px}
+}
+@media (max-width:680px) {
+  .catalog .wrap {width:92%}
+  .catalog header {top:-51px}
+  .catalog nav {height:auto; row-gap:0}
+  .brand {height:51px; font-size:20px}
+  .brand svg {width:30px; height:30px}
+  .sections {width:100%; gap:0; justify-content:space-between; font-size:clamp(13px,3.6vw,15px)}
+  .catalog section {padding-top:22px; scroll-margin-top:42px}
+  .catalog h2 {font-size:20px; margin-bottom:12px}
+  .catalog .shelf,.catalog .shelf:has(>:nth-child(2):last-child) {grid-template-columns:1fr}
+  .shelf h3 {font-size:18px; gap:8px}
+  .shelf svg {height:clamp(106px,32vw,152px); margin:12px 0 10px}
+  .shelf small {font-size:13px}
+  .shelf p {font-size:14px}
+  .variants a {padding:8px 12px}
+  .variants {padding-top:10px}
+}
+@media (max-width:359px) {
+  .shelf h3 {font-size:17px}
+  .shelf small {font-size:12px}
+  .shelf h3::after {display:none}
+  .variants a {padding:8px 9px}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .entry:hover .swing,.entry:focus-visible .swing {animation:fit .75s ease-out; transform-origin:160px 68px}
+  .entry:hover .expand,.entry:focus-visible .expand {animation:expand .7s ease-out; transform-origin:160px 68px}
+  @keyframes fit {from {transform:rotate(17deg)}}
+  @keyframes expand {from {transform:scale(.23)}}
+}
