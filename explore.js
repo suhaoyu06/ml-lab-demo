@@ -33,6 +33,11 @@ const nextQuestion={
 ;(()=>{
   const {id}=labScene
   const online=location.protocol==='https:'||location.protocol==='http:'
+  // 只在同一标签页点「全部实验」时带回入口，普通首页和分享链接不受影响。
+  document.querySelector('a.brand').addEventListener('click',e=>{
+    if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return
+    try{sessionStorage.setItem('ml-lab:return',location.pathname.split('/').pop())}catch{}
+  })
   const linkFor=target=>(target==='index'&&document.querySelector('.brand').getAttribute('href')==='./'?'kmeans':target)+'.html'
   const [to,name,question]=nextQuestion[id]
   const related=document.createElement('a')

@@ -21,8 +21,17 @@ function variantLinks(current, home = false) {
   return `<div class="${home?'variants':'labs'}" role="group" aria-label="${name}实验切换">${items.join('')}</div>`
 }
 
-if (typeof document !== 'undefined' && document.body?.dataset.model) {
+if (typeof document !== 'undefined' && document.head) {
   document.addEventListener('DOMContentLoaded', () => {
+    const logo=document.querySelector('header .brand svg')
+    if(logo){
+      const icon=document.createElement('link')
+      icon.rel='icon'
+      icon.type='image/svg+xml'
+      icon.href='data:image/svg+xml,'+encodeURIComponent(new XMLSerializer().serializeToString(logo))
+      document.head.append(icon)
+    }
+    if(!document.body.dataset.model)return
     const links = variantLinks(document.body.dataset.model)
     if (links) document.querySelector('header .brand').insertAdjacentHTML('afterend', links)
   })
@@ -67,6 +76,7 @@ function centerCode() {
   const pane = $('src')
   if (!pane.clientHeight) return
   const active = pane.querySelectorAll('.active')
+  if(!active.length)return
   const top = active[0].offsetTop
   const bottom = active[active.length - 1].offsetTop + active[0].offsetHeight
   pane.scrollTop = (top + bottom - pane.clientHeight) / 2
@@ -80,19 +90,55 @@ function showVariables(visible) {
   if (!visible) centerCode()
 }
 
+// 某些离线浏览器无法写入剪贴板。多行只读框保留 Python 缩进和换行。
+function selectPython(source){
+  const dialog=document.createElement('dialog')
+  dialog.id='pythonDialog'
+  dialog.setAttribute('aria-labelledby','pythonTitle')
+  dialog.innerHTML=`<form method="dialog">
+    <h2 id="pythonTitle">复制 Python 代码</h2>
+    <p>浏览器未能自动复制。请复制下方选中的完整代码。</p>
+    <textarea readonly autofocus spellcheck="false" wrap="off" aria-label="完整 Python 代码"></textarea>
+    <div><button type="button">重新全选</button><button>关闭</button></div>
+  </form>`
+  const field=dialog.querySelector('textarea')
+  field.value=source
+  const select=()=>{
+    field.focus()
+    field.select()
+    field.scrollTop=field.scrollLeft=0
+  }
+  dialog.querySelector('button').onclick=select
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+  dialog.onclose=()=>dialog.remove()
+  document.body.append(dialog)
+  dialog.showModal()
+  select()
+}
+
+let copyTimer
 function bindCodePanel(getSource) {
   $('python').onclick = () => showVariables(false)
   $('watch').onclick = () => showVariables(true)
 
   $('copy').onclick = async () => {
+    const source=getSource()
+    const label=$('copyLabel')
+    clearTimeout(copyTimer)
+    label.setAttribute('aria-live','polite')
+    label.textContent='复制代码'
     try {
-      await navigator.clipboard.writeText(getSource())
-      $('copyLabel').textContent = '已复制'
+      await navigator.clipboard.writeText(source)
+      label.textContent='已复制'
+      label.classList.add('copied')
     } catch {
-      window.prompt('复制 Python 代码', getSource())
+      label.classList.remove('copied')
+      selectPython(source)
+      return
     }
-    setTimeout(() => {
-      $('copyLabel').textContent = '复制代码'
+    copyTimer=setTimeout(() => {
+      label.textContent='复制代码'
+      label.classList.remove('copied')
     }, 1400)
   }
 }

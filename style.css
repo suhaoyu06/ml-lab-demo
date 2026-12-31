@@ -384,6 +384,8 @@ button.value-row[aria-pressed=true], button.value-row:hover:not(:disabled) {
 .console-bar [aria-pressed=true] svg { color: #94afff; }
 #copy { margin-left: auto; font-size: 13px; }
 #copy svg { width: 16px; }
+#copyLabel {min-width:4em}
+#copyLabel.copied {color:#92edd6}
 #src, #variables {
   position: relative;
   flex: 1 1 0;
@@ -735,8 +737,7 @@ button.value-row[aria-pressed=true], button.value-row:hover:not(:disabled) {
 /* 继续探索与场景分享 */
 #shareScene {margin-left:auto;gap:5px;color:#405779;font-size:14px;min-height:40px;white-space:nowrap}
 #shareScene svg {stroke-width:2}
-header nav:has(#mode:not([hidden]),#compare) #shareScene {margin-left:8px}
-.comparing-starts header nav #shareScene {margin-left:auto}
+body:not(.comparing-starts) header nav:has(#mode:not([hidden]),#compare) #shareScene {margin-left:8px}
 a.next-question {
   display:flex;align-items:center;justify-content:space-between;gap:10px 18px;
   grid-column:1/-1;background:#e9efff;color:#2e467a;text-decoration:none;
@@ -747,16 +748,22 @@ a.next-question:hover {background:#dce7ff}
 .workbench a.next-question {margin:0}
 .knn a.next-question,.logistic a.next-question {margin:16px 0}
 .swapping a.next-question,.knn:has(#mission:not([hidden])) a.next-question {display:none}
-#sceneDialog {
+#sceneDialog,#pythonDialog {
   width:min(420px,92%);margin:auto;border:none;padding:0;box-shadow:0 14px 64px #14233e33;
   border-radius:18px;color:var(--ink);background:white
 }
-#sceneDialog::backdrop {background:#10234655}
-#sceneDialog form {padding:22px}
-#sceneDialog h2 {font-size:20px}
-#sceneDialog p {font-size:15px;color:#455b7d;line-height:1.65;margin:12px 0}
+#sceneDialog::backdrop,#pythonDialog::backdrop {background:#10234655}
+:is(#sceneDialog,#pythonDialog) form {padding:22px}
+:is(#sceneDialog,#pythonDialog) h2 {font-size:20px}
+:is(#sceneDialog,#pythonDialog) p {font-size:15px;color:#455b7d;line-height:1.65;margin:12px 0}
+#pythonDialog {width:min(640px,94%)}
+#pythonDialog textarea {
+  width:100%;height:min(43vh,360px);font:16px/1.65 var(--ui);color:var(--ink);
+  padding:12px;resize:vertical;display:block;border-radius:9px;border:1px solid #cdd7e8;background:#f5f8fc;
+}
+#pythonDialog button:last-child {background:var(--blue);color:white;padding:9px 20px}
 #sceneURL {border-radius:9px;border:1px solid #cdd7e8;background:#f5f8fc;width:100%;padding:12px;font-size:16px;color:#284168;cursor:text}
-#sceneDialog form>div {display:flex;justify-content:flex-end;gap:12px;margin-top:16px}
+:is(#sceneDialog,#pythonDialog) form>div {display:flex;justify-content:flex-end;gap:12px;margin-top:16px}
 #copyScene {background:var(--blue);color:white;padding:9px 20px}
 #copyStatus:not(:empty),.scene-notice {display:block;color:#006e61;text-align:center;margin-top:12px;font-size:14px}
 @media(max-width:960px){
@@ -766,7 +773,7 @@ a.next-question:hover {background:#dce7ff}
   a.next-question {flex-wrap:wrap;gap:4px;font-size:14px;padding:12px 14px}
   a.next-question b {margin-left:auto}
   #shareScene {padding:6px;font-size:13px}
-  header nav:has(#mode:not([hidden]),#compare) #shareScene {margin-left:4px}
+  body:not(.comparing-starts) header nav:has(#mode:not([hidden]),#compare) #shareScene {margin-left:4px}
 }
 @media(max-width:370px){
   nav:has(#shareScene) .brand small {display:none}
