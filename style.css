@@ -82,6 +82,40 @@ nav { height: 68px; }
 
 #mode:hover, #compare:hover { background: #dfe7ff; }
 .heading { justify-content: space-between; gap: 20px; padding: 24px 0; }
+.km-title {display:flex;align-items:center;gap:12px;white-space:nowrap}
+#startCompare {color:#2846bc;background:#e9efff;font-size:14px;padding:7px 11px}
+.comparing-starts :is(#chart,#phases,#mode) {display:none}
+.comparing-starts .lab {display:block}
+.comparing-starts .guide,.start-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.comparing-starts .guide .console {height:300px}
+.start-pair article {padding:16px}
+.start-pair h2 {font-size:19px;display:flex;align-items:center;justify-content:space-between}
+.start-pair small {font-size:15px;color:#3351bd;font-variant-numeric:tabular-nums}
+.start-pair svg {display:block;width:100%;max-height:42vh}
+#boardB {cursor:crosshair}
+.start-tools,#startChoices {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.start-tools {padding:14px 18px;margin:14px 0;font-weight:550}
+.start-tools b {color:#007968}
+#startChoices button {border-color:var(--line)}
+#startChoices [aria-pressed=true] {color:#006a5d;background:#e1f7ef;border-color:#7ac8b4}
+#startRun {background:var(--blue);color:white;min-width:105px;margin-left:auto}
+.start-formula {padding:14px;border-radius:12px;color:#274589;background:#eff3ff;line-height:1.9}
+@media(max-width:900px){
+  .comparing-starts .guide {grid-template-columns:minmax(0,1fr)}
+  .km-title {gap:6px}
+  #startCompare {font-size:13px}
+}
+@media(max-width:660px){
+  .start-pair {grid-template-columns:minmax(0,1fr);gap:8px}
+  .start-pair article {padding:9px 12px 4px}
+  .start-pair h2 {font-size:16px}
+  .start-pair svg {height:clamp(145px,48vw,225px)}
+  .start-tools {gap:8px;padding:10px;margin:9px 0;font-size:14px}
+  .start-tools>div:first-child {width:100%}
+  #startChoices {gap:5px}
+  .start-tools button {padding:9px}
+  #startRun {min-width:84px}
+}
 h1 { font-size: clamp(25px, 2.2vw, 34px); line-height: 1.25; letter-spacing: -.035em; }
 #phases { gap: clamp(4px, .6vw, 11px); }
 #phases button { color: var(--muted); white-space: nowrap; padding: 4px; }
@@ -697,4 +731,59 @@ button.value-row[aria-pressed=true], button.value-row:hover:not(:disabled) {
 }
 #detailLab:has(#cutTools:not([hidden])) #plot { max-height:390px; }
 #detailLab:has(#cutTools:not([hidden])) .stage { flex:0 1 auto; }
+
+/* 继续探索与场景分享 */
+#shareScene {margin-left:auto;gap:5px;color:#405779;font-size:14px;min-height:40px;white-space:nowrap}
+#shareScene svg {stroke-width:2}
+header nav:has(#mode:not([hidden]),#compare) #shareScene {margin-left:8px}
+.comparing-starts header nav #shareScene {margin-left:auto}
+a.next-question {
+  display:flex;align-items:center;justify-content:space-between;gap:10px 18px;
+  grid-column:1/-1;background:#e9efff;color:#2e467a;text-decoration:none;
+  font-size:15px;line-height:1.65;padding:14px 18px;border-radius:14px;margin:0 0 20px
+}
+a.next-question b {color:#2c49c6;white-space:nowrap}
+a.next-question:hover {background:#dce7ff}
+.workbench a.next-question {margin:0}
+.knn a.next-question,.logistic a.next-question {margin:16px 0}
+.swapping a.next-question,.knn:has(#mission:not([hidden])) a.next-question {display:none}
+#sceneDialog {
+  width:min(420px,92%);margin:auto;border:none;padding:0;box-shadow:0 14px 64px #14233e33;
+  border-radius:18px;color:var(--ink);background:white
+}
+#sceneDialog::backdrop {background:#10234655}
+#sceneDialog form {padding:22px}
+#sceneDialog h2 {font-size:20px}
+#sceneDialog p {font-size:15px;color:#455b7d;line-height:1.65;margin:12px 0}
+#sceneURL {border-radius:9px;border:1px solid #cdd7e8;background:#f5f8fc;width:100%;padding:12px;font-size:16px;color:#284168;cursor:text}
+#sceneDialog form>div {display:flex;justify-content:flex-end;gap:12px;margin-top:16px}
+#copyScene {background:var(--blue);color:white;padding:9px 20px}
+#copyStatus:not(:empty),.scene-notice {display:block;color:#006e61;text-align:center;margin-top:12px;font-size:14px}
+@media(max-width:960px){
+  .workbench a.next-question {grid-row:3}
+}
+@media(max-width:580px){
+  a.next-question {flex-wrap:wrap;gap:4px;font-size:14px;padding:12px 14px}
+  a.next-question b {margin-left:auto}
+  #shareScene {padding:6px;font-size:13px}
+  header nav:has(#mode:not([hidden]),#compare) #shareScene {margin-left:4px}
+}
+@media(max-width:370px){
+  nav:has(#shareScene) .brand small {display:none}
+}
 @media (prefers-reduced-motion: reduce) { #replaySum { display:none; } }
+
+/* 受邀测试才显示反馈条，普通访客的布局不变。 */
+.review-bar {background:#e8eeff;color:#264697;font-size:14px}
+.review-bar .wrap {display:flex;align-items:center;justify-content:space-between}
+.review-bar button {padding:9px 0;color:inherit;background:none}
+#reviewDialog {width:min(430px,94vw);margin:auto;background:white;color:var(--ink);border:0;border-radius:18px;padding:22px;box-shadow:0 14px 64px #14233e33}
+#reviewDialog::backdrop {background:#10234655}
+#reviewDialog h2 {font-size:20px}
+#reviewDialog p {font-size:15px;line-height:1.65;color:#455b7d;margin:14px 0}
+#reviewDialog div {display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+#reviewDialog .review-ratings button {flex:1;padding:10px 3px;font-size:14px;background:#edf2ff;color:#254096}
+#reviewDialog .review-ratings [aria-pressed=true],#reviewDialog #joinReview,#reviewDialog #copyReview {background:var(--blue);color:white}
+#reviewCode {width:100%;font-size:16px;border-radius:9px;background:#f5f8fc;border:1px solid #cdd7e8;padding:10px;color:#284168}
+#reviewDialog [role=status]:not(:empty) {display:block;margin:10px 0;color:#006e61}
+#reviewDialog #leaveReview {color:#586b86;padding:8px 0;font-size:14px;margin-top:12px}

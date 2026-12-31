@@ -1,5 +1,5 @@
 // 二维、线性可分、硬间隔。用单位法向量投影，距离就是投影坐标之差。
-let data, angle, offset, optimum, removed, pick, before
+let data, angle, offset, optimum, removed, pick, before, fullOpt, thin=false
 function measure(points,a) {
   const n=unit(a)
   const z=points.map(p=>dot(p,n))
@@ -21,7 +21,8 @@ function solveSVM(points) {
   }))
   return result
 }
-function remaining() {return data.filter((_,i)=>i!==removed)}
+function included(p,i) {return thin?onEdge(p,fullOpt):i!==removed}
+function remaining() {return data.filter(included)}
 function onEdge(p,m) {return Math.abs(dot(p,m.n)-(p[2]?m.hi:m.lo))<1e-8}
 function bestLine() {
   angle=optimum.angle
@@ -70,25 +71,39 @@ function render() {
   let svg=grid()
   if(half>0) svg+=parallel(offset,'#c2eae1',110*half)
   svg+=parallel(lo,colors[0],2.5,'7 5')+parallel(hi,colors[1],2.5,'7 5')+parallel(offset,ink,3)
+  const reduced=thin||removed!==null
+  const changed=Math.abs(optimum.width-fullOpt.width)>1e-7
+  if(reduced && (!solved||changed)){
+    const center=mul(fullOpt.n,fullOpt.center), dir=mul(rotate(fullOpt.n),10)
+    svg+=line(xy(minus(center,dir)),xy(plus(center,dir)),purple,2.5,'5 6')
+  }
   data.forEach((p,i)=>{
-    if(i===removed) {svg+=circle(xy(p),11,'none','#8896ac');return}
+    if(!included(p,i)) {svg+=circle(xy(p),10,'none','#9caac2');return}
     if(onEdge(p,m)) svg+=circle(xy(p),16,'none',colors[p[2]],2)
     if(i===pick) svg+=line(xy(p),xy(plus(p,mul(n,offset-dot(p,n)))),purple,3)
     if(Number(dot(p,n)>=offset)!==p[2]) svg+=circle(xy(p),20,'none','#c53655')
     svg+=point(xy(p),p[2],i,i===pick,9)
   })
   $('plane').innerHTML=svg
-  $('key').textContent='实线分界 · 虚线贴住两类边缘'
+  $('key').textContent=reduced?(!solved||changed?'紫虚线为原最优分界':'灰圈为移走的点 · 最优线重合'):'实线分界 · 虚线贴住两类边缘'
   slider(-180,180,angle,fmt(angle,1)+'°')
   $('shift').value=Math.round(offset*100)
   $('offset').textContent=fmt(offset,2)
   $('center').disabled=m.width<=0
-  $('ablate').textContent=removed===null?'移走选中点':'恢复样本'
+  $('ablate').textContent=removed===null?'移走 #'+(pick+1):'恢复 #'+(removed+1)
+  $('ablate').disabled=thin
+  $('tip').disabled=thin
+  $('thin').textContent=thin?'恢复全部':'只留支持向量'
+  if($('thin').setAttribute)$('thin').setAttribute('aria-pressed',String(thin))
   $('tip').textContent=onEdge(data[pick],optimum)?'选一个内部点':'选一个支持向量'
   const p=data[pick]
   const optEdge=onEdge(p,optimum)
   const captionText=solved?'这条空带已经最宽':m.width<=0?'这个方向没法完全分开':half===0?'线已经碰到或越过样本':'分对了，还能留出更多余地'
-  explain(captionText,solved?'贴着两条虚线的样本是支持向量。试试移走其中一个，再和移走内部点比较。':
+  const comparison=thin?`移走 ${data.length-m.z.length} 个点，最优线不变`:`移走 #${removed+1}，${changed?'间隔变宽了':'最优线不变'}`
+  const reason=thin?`仅用原来贴住两条虚线的 ${m.z.length} 个点重新训练，最宽仍是 ${fmt(fullOpt.width)}。恢复全部，再试着移走一个贴线的点。`:
+    changed?`去掉这个约束后，最宽从 ${fmt(before)} 增到 ${fmt(optimum.width)}。对比紫虚线与黑实线，看看现在由谁卡住间隔。`:
+    '原来的边界仍然由剩下的样本决定。恢复这个点，试试移走一个贴着虚线的样本。'
+  explain(solved&&reduced?comparison:captionText,solved&&reduced?reason:solved?'贴着两条虚线的样本是支持向量。只留这些点，分界线还会动吗？':
     m.width<=0?'两类投影已经交叠。先旋转，直到两条虚线之间能留出一条空带。':
     '绿色带以黑线为中心，碰到较近的一侧就停止加宽。先让两边等宽，再换方向试试。',
     '单侧间隔 = min(黑线到蓝侧距离，黑线到橙侧距离)',
@@ -101,7 +116,7 @@ function render() {
   strip+=line([scale(offset),20],[scale(offset),141],ink,2)
   strip+=caption([115,26],'蓝侧 '+fmt(a),colors[0])+caption([365,26],'橙侧 '+fmt(b),colors[1])
   $('detail').innerHTML='沿垂直黑线的方向看，两类点离分界还有多远？'+chart(strip,150)
-  $('focus').textContent=(removed===null?'':'移走 #'+(removed+1)+' 后重新拟合，最宽值从 '+fmt(before)+' 变为 '+fmt(optimum.width)+'。')+
+  $('focus').textContent=(reduced?'保留 '+m.z.length+' / '+data.length+' 个训练样本。':'')+
     `选中 #${pick+1}，到黑线的垂直距离为 ${fmt(Math.abs(dot(n,p)-offset))}。${solved?(optEdge?'它在最优间隔边缘。':'它在间隔之外。'):'点击样本可换点。'}`
   compareCode(svmPython(),solved?['best =','width, center']:['gap, mid','margin ='],[['单位法向量',n.map(x=>fmt(x)).join(', ')],['offset',fmt(offset)],['lo / hi',fmt(lo)+' / '+fmt(hi)],['完整带宽',fmt(2*half)],['最优法向角',fmt(optimum.angle)+'°']])
 }
@@ -113,7 +128,9 @@ function reset() {
   if(i===1) data=data.map(([x,y,c])=>[y*1.4,x*.64,c])
   if(i===2) data.push([.45,.1,0])
   removed=null
-  optimum=solveSVM(data)
+  thin=false
+  fullOpt=optimum=solveSVM(data)
+  before=fullOpt.width
   angle=i===1?90:0
   offset=0
   pick=data.findIndex(p=>onEdge(p,optimum))
@@ -136,6 +153,13 @@ on('ablate',()=>{
   if(pick===removed) pick=data.findIndex((p,i)=>i!==removed && onEdge(p,optimum))
   bestLine()
 })
+on('thin',()=>{
+  thin=!thin
+  removed=null
+  optimum=thin?solveSVM(remaining()):fullOpt
+  pick=data.findIndex(p=>onEdge(p,fullOpt))
+  bestLine()
+})
 for(const id of ['plane','detail']) on(id,e=>{
   const target=e.target.closest('[data-idx]')
   if(target) {pick=Number(target.dataset.idx);render()}
@@ -150,3 +174,4 @@ $('demo').onclick=()=>playDemo(()=>{
   return true
 },130)
 start(reset,v=>{angle=v;render()},'选一个支持向量')
+if(typeof location!=='undefined' && location.hash==='#try') bestLine()

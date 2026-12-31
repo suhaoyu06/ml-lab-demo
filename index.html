@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="用 17 个交互实验认识经典机器学习算法。拖动数据、调整参数，观察模型如何做出预测。">
     <title>ML Lab · 机器学习实验室</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="labs.css">
+    <link rel="stylesheet" href="style.css?v=0086d540d859">
+    <link rel="stylesheet" href="labs.css?v=c695f7cc81cb">
   </head>
   <body class="catalog" id="top">
     <header>
@@ -29,6 +29,10 @@
           <a href="#clusters">聚类</a>
           <a href="#networks">神经网络</a>
         </div>
+        <button id="surprise" type="button" title="随机进入一个有趣的实验场景">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-4-4 4 4-4 4M3 18h2q2 0 4-3m6-8q1-1 3-1h3m-4-4 4 4-4 4"/></svg>
+          随机试一个
+        </button>
       </nav>
     </header>
     <main class="wrap" aria-label="机器学习实验室">
@@ -39,42 +43,42 @@
             <a class="entry" href="linear.html">
               <h3>线性回归 <small>Linear Regression</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>找一条直线，让预测误差的平方和最小。</p>
+              <p>只拉高最右边的点，整条线会怎么转？</p>
             </a>
           </article>
           <article class="card">
             <a class="entry" href="logistic.html">
               <h3>逻辑回归 <small>Logistic Regression</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>把分数映射成概率，再用阈值决定类别。</p>
+              <p>概率没变，为什么同一块饼干会改判？</p>
             </a>
           </article>
           <article class="card">
             <a class="entry" href="knn.html">
               <h3>K 近邻 <small>KNN</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>找最近的 K 个邻居，分类看投票，回归取平均。</p>
+              <p>最近的是蓝点，为什么橙色赢了？</p>
             </a>
           </article>
           <article class="card">
             <a class="entry" href="tree.html">
               <h3>决策树 <small>Decision Tree</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>每次问一个问题，把样本逐步分开。</p>
+              <p>每次只能切一刀，先切哪里最划算？</p>
             </a>
           </article>
           <article class="card">
             <a class="entry" href="svm.html">
               <h3>支持向量机 <small>SVM</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>找到两类样本之间间隔最宽的分界线。</p>
+              <p>已经全部分对了，还能把间隔拉宽吗？</p>
             </a>
           </article>
           <article class="card">
             <a class="entry" href="nb.html">
               <h3>朴素贝叶斯 <small>Naive Bayes</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>假设同类中的各条线索相互独立，合起来判断类别。</p>
+              <p>多看一条线索，会改变对这个瓜的判断吗？</p>
             </a>
           </article>
         </div>
@@ -86,14 +90,14 @@
             <a class="entry" href="forest.html">
               <h3>随机森林 <small>Random Forest</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>每棵树用不同的样本和特征做判断，最后一起投票。</p>
+              <p>同一个样本，为什么不同的树会投出不同的票？</p>
             </a>
           </article>
           <article class="card">
             <a class="entry" href="gbdt.html">
               <h3>提升法 <small>Boosting</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>后一棵树接着纠正前面的偏差，逐轮改善预测。</p>
+              <p>每棵新树只学前面还差多少，叠起来能有多准？</p>
             </a>
           </article>
         </div>
@@ -105,21 +109,21 @@
             <a class="entry" href="pca.html">
               <h3>主成分分析 <small>PCA</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>只留一条轴，让点在轴上的投影尽量分散。</p>
+              <p>把平面压成一条线，能保留多少方差？</p>
             </a>
           </article>
           <article class="card">
             <a class="entry" href="lda.html">
               <h3>线性判别分析 <small>LDA</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>选一个方向，让同类更集中、异类更分开。</p>
+              <p>两类的中心更近，反而更容易分开？</p>
             </a>
           </article>
           <article class="card">
             <a class="entry" href="nca.html">
               <h3>近邻成分分析 <small>NCA</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>学会怎样量距离，让同类更容易成为近邻。</p>
+              <p>换一种量距离的方法，谁会成为新邻居？</p>
             </a>
           </article>
         </div>
@@ -131,21 +135,21 @@
             <a class="entry" href="kmeans.html">
               <h3>K 均值 <small>K-Means</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>按最近中心分组，再用组内均值更新中心。</p>
+              <p>同一批点，换个起点会分出不同的簇吗？</p>
             </a>
           </article>
           <article class="card">
             <a class="entry" href="dbscan.html">
               <h3>密度聚类 <small>DBSCAN</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>从密集的点向外扩展，孤立的点留作噪声。</p>
+              <p>把半径调大，两团点会连成一团吗？</p>
             </a>
           </article>
           <article class="card">
             <a class="entry" href="gmm.html">
               <h3>高斯混合模型 <small>GMM</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>用重叠的钟形曲线估计每个点的归属概率。</p>
+              <p>两座山峰之间的点，属于哪边的概率更大？</p>
             </a>
           </article>
         </div>
@@ -157,27 +161,28 @@
             <a class="entry" href="bp.html">
               <h3>多层感知机 <small>MLP</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>逐层组合输入，再按误差反向调整权重。</p>
+              <p>两个输入不同才输出 1，网络怎么学会？</p>
             </a>
           </article>
           <article class="card">
             <a class="entry" href="cnn.html">
               <h3>卷积神经网络 <small>CNN</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>用同一组滤镜扫描图像，识别局部特征。</p>
+              <p>竖条换了位置，滤镜还认得出来吗？</p>
             </a>
           </article>
           <article class="card">
             <a class="entry" href="rnn.html">
               <h3>循环神经网络 <small>RNN</small></h3>
               <svg viewBox="0 0 320 136" aria-hidden="true"></svg>
-              <p>一步步读入序列，把上一步的记忆带到下一步。</p>
+              <p>新的输入变成零，之前的信号还在吗？</p>
             </a>
           </article>
         </div>
       </section>
     </main>
-    <script src="lesson.js"></script>
-    <script src="labs.js"></script>
+    <script src="lesson.js?v=8196a5b98fab"></script>
+    <script src="labs.js?v=259a70791e68"></script>
+    <script src="review.js?v=da591e291fcd"></script>
   </body>
 </html>

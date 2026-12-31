@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>ML Lab · K-Means</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=0086d540d859">
   </head>
   <body>
     <header>
@@ -31,11 +31,26 @@
 
     <main class="wrap">
       <div class="heading">
-        <h1>K-Means 聚类</h1>
+        <div class="km-title"><h1>K-Means 聚类</h1><button id="startCompare">对比起点</button></div>
         <div id="phases" aria-label="跳到本轮的算法步骤"></div>
       </div>
 
       <div class="lab">
+        <section id="starts" hidden>
+          <div class="start-pair">
+            <article class="card"><h2>A · 固定起点 <small id="scoreA"></small></h2>
+              <svg id="boardA" viewBox="0 0 600 362" role="img" aria-label="方案 A 的三个聚类中心"></svg>
+            </article>
+            <article class="card"><h2>B · 你的起点 <small id="scoreB"></small></h2>
+              <svg id="boardB" viewBox="0 0 600 362" role="group" aria-label="点击选择第三个起点，也可以用下方按钮选择"></svg>
+            </article>
+          </div>
+          <div class="card start-tools">
+            <div>只换 B 的 <b>③</b>，你会放在哪一团？</div>
+            <div id="startChoices"><button data-at="1">左边</button><button data-at="25">右上</button><button data-at="48">右下</button></div>
+            <button id="startRun">同时运行</button>
+          </div>
+        </section>
         <article id="chart" class="card">
           <div class="toolbar">
             <label class="dataset">
@@ -143,7 +158,11 @@
         </div>
       </div>
     </main>
-    <script src="lesson.js"></script>
-    <script src="app.js"></script>
+    <script src="lesson.js?v=8196a5b98fab"></script>
+    <script src="app.js?v=42e1253b7435"></script>
+    <script src="starts.js?v=35fc9dc4edfe"></script>
+    <script src="scene.js?v=db1ee3286a11"></script>
+    <script src="explore.js?v=b7cead23df0d"></script>
+    <script src="review.js?v=da591e291fcd"></script>
   </body>
 </html>

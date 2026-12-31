@@ -1,11 +1,21 @@
 {
   const x=seq(9,i=>i-4), y=[1,2.5,2,4,3,6,6.5,6,9]
   const linearSteps=['水平起点','转动直线','继续靠近','最小二乘']
-  define('linear','一元线性回归','回归','怎样用一根直线概括这九个点？','把最右点拉高，再看直线绕着均值转了多少。','最右点',[9,4,16],linearSteps,(t,v)=>{
+  const limits=[-2,18]
+  const yPos=value=>311-274*(value-limits[0])/(limits[1]-limits[0])
+  const reference=z=>mean(y)+dot(x,y)/dot(x,x)*z
+  define('linear','一元线性回归','回归','拉高最右点，直线左端往哪走？','绿线尽量让所有橙色线段的长度平方加起来最小。改变一个点，也会影响其他位置的预测。','最右点',[9,4,16],linearSteps,(t,v)=>{
     const a=[...y.slice(0,-1),v], b=mean(a), w=dot(x,a)/dot(x,x)*t/3, f=z=>w*z+b
     const mse=mean(x.map((z,i)=>(a[i]-f(z))**2))
-    return frame(curve(x,a,f,{mark:[8]}),'蓝点为观测，紫点可调，橙线是残差，绿线是预测',t===3?'平方误差最小':'让橙线整体缩短',
-      '所有 x 的均值为 0，所以直线穿过 (0, 平均值)。播放时斜率逐渐移到最小二乘解。离直线越远的点，误差平方越大。',
+    const compared=t===3&&v!==9
+    const track=line(578,yPos(16),578,yPos(1),'#d8c7f9',5)
+    const handle=ball(578,yPos(v),18,'#8050ce22',P,2)+txt(578,yPos(v)-24,fmt(v),P,21)+
+      '<rect data-pull="" x="543" width="77" height="340" fill="transparent"/>'
+    const svg=track+curve(x,a,f,{mark:[8],limits,base:compared?reference:null})+handle
+    return frame(svg,'上下拖动紫点，观察绿色拟合线。橙线表示误差。'+(compared?'灰线是紫点为 9 时的结果。':'试试把最右点从 9 拉到 16。'),
+      compared?(v>9?'右端上升，左端下降':'右端下降，左端上升'):t===3?'平方误差最小':'让橙线整体缩短',
+      compared?`紫点从 9 变到 ${v}，左端的预测从 ${fmt(reference(-4))} 变到 ${fmt(f(-4))}。直线既会移动，也会改变斜率。`:
+      '横坐标的均值是 0，所以直线穿过 (0, 平均值)。播放时斜率逐渐移到最小二乘解。',
       {斜率:fmt(w),截距:fmt(b),均方误差:fmt(mse)},'预测 = '+fmt(w)+' × x + '+fmt(b)+'<br>目标是让残差平方和最小。',`
 x = np.arange(-4,5)
 y = np.array(${py(a)})
@@ -13,6 +23,10 @@ b = y.mean()
 >w = (x @ y) / (x @ x) * ${t}/3
 result = np.mean((y - w*x - b)**2)`,mse)
   })
+  experiments.linear.drag={
+    min:1,max:16,
+    fromY:py=>1+(yPos(1)-py)*15/(yPos(1)-yPos(16))
+  }
   define('multiple','多元线性回归','回归','同样的面积，楼层能解释租金差吗？','换一层看绿线。两个输入共同决定一张平面，这里每次看其中一条截线。','楼层',[1,3,5],['只用均值','加入面积','加入楼层'],(t,v)=>{
     const X=[1,3,5].flatMap(k=>seq(5,i=>[1,30+10*i,k]))
     const y=X.map((r,i)=>dot(r,[5,.55,3])+[1,-2,0,2,-1][i%5])

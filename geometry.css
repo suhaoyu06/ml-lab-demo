@@ -22,6 +22,9 @@
 .slider input { width:100%; min-width:65px; flex:1; accent-color:var(--blue); }
 .slider output { color:#2444c6; font-variant-numeric:tabular-nums; min-width:62px; text-align:right; }
 .geometry .actions button { font-size:14px; flex:auto; }
+.geometry .svm-test {margin-top:8px}
+.geometry .svm-test button {flex:1; padding-inline:5px}
+.geometry .svm-test button[aria-pressed=true] {border-color:#7187d8}
 .geometry .actions .mainAction { background:var(--blue); color:white; border-color:transparent; }
 .geometry .actions .mainAction:hover { background:#2141c5; }
 .geometry .actions [aria-pressed=true] { background:#e7edff; color:var(--blue); }

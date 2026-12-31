@@ -169,7 +169,7 @@ function explain(list,taxi) {
     (phase===0?'':tie?'边缘有等距点，按样本编号从小到大取满 K 个。':rank===k?'它排在第 K+1 位，不参与投票。':'')
   const opposite=sizes.find(size=>vote(list,size).winner!==winner)
   $('testK').textContent=phase===0?'看最近的邻居 →':phase===1?'让这组邻居投票 →':opposite ?
-    `把 K 改为 ${opposite}，看看为什么改判 →`:'移到一个会改判的位置 →'
+    `只问最近的 ${opposite} 个，结果会变吗？`:'换个位置，看看 K 的影响'
   $('testK').onclick=()=>{
     if (phase<2) return jump(phase+1)
     if (opposite) {
@@ -208,7 +208,7 @@ function render() {
   $('coords').textContent='Q ('+query.map(fixed).join(', ')+')'
   drawMap(list,taxi,blind)
   $('mapNote').textContent=game ? (blind?'点击地图选择位置，提交后揭晓两次投票。':'图上数字是距离名次，虚线经过第 9 名。') :
-    '拖动 Q 或点击空白处。'+(phase===0?'选中的样本用圆环标记。':'图中数字是距离名次。')+(phase===2 && $('paint').checked?'底色仅为网格估计。':'')
+    '拖动 Q 或点空白处。'+(phase===0?'圆环标记选中点。':'数字表示距离名次。')
   $('mode').textContent=game?'返回实验':'边界挑战'
   $('mission').hidden=!game
   $('checkPoint').textContent=blind?'提交位置':'再试一次'

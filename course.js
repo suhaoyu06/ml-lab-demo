@@ -53,10 +53,10 @@ function frame(svg,key,head,message,metrics,formula,code,result) {
 }
 
 // 一维曲线与真实观测共用坐标，橙线只连接需要计入的误差。
-function curve(x,y,f,{tube=0,extra=[],mark=[],base=null}={}) {
+function curve(x,y,f,{tube=0,extra=[],mark=[],base=null,limits=null}={}) {
   const lo=Math.min(...x), hi=Math.max(...x), z=seq(161,i=>lo+(hi-lo)*i/160)
   const extent=[0,...y,...z.map(f),...extra.flatMap(h=>z.map(h)),...(base?z.map(base):[])]
-  const a=Math.floor(Math.min(...extent)-tube), b=Math.ceil(Math.max(...extent)+tube)
+  const [a,b]=limits||[Math.floor(Math.min(...extent)-tube),Math.ceil(Math.max(...extent)+tube)]
   const X=v=>52+(v-lo)*526/(hi-lo), Y=v=>311-274*(v-a)/(b-a)
   const draw=(fn,c,w)=>path(z.map(v=>[X(v),Y(fn(v))]),c,w)
   return join(seq(5),i=>line(51,37+i*68.5,580,37+i*68.5,'#dde5f2',1)+txt(43,43+i*68.5,fmt(b-(b-a)*i/4,b>=100?0:2),M,15,'end'))+

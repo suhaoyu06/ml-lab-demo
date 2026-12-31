@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>ML Lab · SVM 支持向量机</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="geometry.css">
+    <link rel="stylesheet" href="style.css?v=0086d540d859">
+    <link rel="stylesheet" href="geometry.css?v=994cd8634852">
   </head>
   <body class="geometry" data-model="svm">
     <header>
@@ -37,7 +37,8 @@
           <div class="controls">
             <label class="slider">旋转分界线<input id="adjust" type="range" min="0" step="1"><output id="amount"></output></label>
             <label class="slider">平移直线<input id="shift" type="range" min="-300" max="300" step="1"><output id="offset"></output></label>
-            <div class="actions"><button id="center">让两边等宽</button><button id="solve" class="mainAction">找到最大间隔</button><button id="ablate">移走一个点</button></div>
+            <div class="actions"><button id="center">让两边等宽</button><button id="solve" class="mainAction">找到最大间隔</button></div>
+            <div class="actions svm-test"><button id="ablate">移走选中点</button><button id="thin">只留支持向量</button></div>
           </div>
         </article>
         <section class="card inspector">
@@ -71,8 +72,11 @@
           </section>
       </div>
     </main>
-    <script src="lesson.js"></script>
-    <script src="geometry.js"></script>
-    <script src="svm.js"></script>
+    <script src="lesson.js?v=8196a5b98fab"></script>
+    <script src="geometry.js?v=e6c21fca6b76"></script>
+    <script src="svm.js?v=25029001a528"></script>
+    <script src="scene.js?v=db1ee3286a11"></script>
+    <script src="explore.js?v=b7cead23df0d"></script>
+    <script src="review.js?v=da591e291fcd"></script>
   </body>
 </html>

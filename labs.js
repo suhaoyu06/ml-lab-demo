@@ -109,7 +109,7 @@ const preview={
     }
     return draw(21,1,1,1,orange)+path('M140 68h35m-9 -8l9 8 -9 8',slate,2.5)+draw(190,1.24,.39,4,blue)
   },
-  kmeans(){
+  index(){
     return grid()+[[71,76,blue],[164,42,teal],[249,91,orange]].map(([x,y,c])=>
       repeat(19,i=>dot(x+Math.cos(i*2.4)*Math.sqrt(i)*10,y+Math.sin(i*2.4)*Math.sqrt(i)*7,c,3.8))+
       dot(x,y,c,10,'white',2)+path(`M${x-4} ${y}h8m-4 -4v8`,'white',2)
@@ -152,7 +152,7 @@ const preview={
 }
 
 for(const entry of document.querySelectorAll('.entry')){
-  const id=entry.getAttribute('href').split('.')[0]
+  const id=entry.getAttribute('href').split('.')[0].replace(/^kmeans$/,'index')
   const svg=entry.querySelector('svg')
   if(id==='forest'||id==='gbdt')svg.setAttribute('viewBox','0 0 440 136')
   svg.innerHTML=preview[id]()
@@ -181,3 +181,19 @@ addEventListener('scroll',showCurrent,{passive:true})
 addEventListener('resize',showCurrent)
 addEventListener('hashchange',showCurrent)
 showCurrent()
+
+// 每轮不重复。只保存本标签页剩下的主题，禁用存储仍然能抽取。
+const surprise=document.querySelector('#surprise')
+surprise.onclick=()=>{
+  const choices=['knn','linear','dbscan','pca','svm','cnn','forest','rnn','index']
+  let left=[]
+  try {
+    const saved=JSON.parse(sessionStorage.getItem('ml-lab:bag'))
+    if(Array.isArray(saved))left=choices.filter(id=>saved.includes(id))
+  } catch {}
+  if(!left.length)left=choices.slice()
+  const [id]=left.splice(Math.floor(Math.random()*left.length),1)
+  try {sessionStorage.setItem('ml-lab:bag',JSON.stringify(left))} catch {}
+  const target=id==='index'?document.querySelector('[href="kmeans.html"],[href="index.html"]').href:id+'.html'
+  location.href=target+'#try'
+}

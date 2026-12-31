@@ -44,7 +44,8 @@ let game
 let drag = null
 
 // 固定入口 test.html 用相同的种子和操作顺序重现实验。
-let seed = 2027
+let seed = location.search === '?seed=2027' ? 2027 : Math.floor(Math.random() * 4294967296)
+let dataSeed = seed
 
 function nextSeed(value) {
   return (Math.imul(value, 1664525) + 1013904223) >>> 0
@@ -55,13 +56,14 @@ function seededRandom() {
   return seed / 4294967296
 }
 
-const rand = location.search === '?seed=2027' ? seededRandom : Math.random
+const rand = seededRandom
 
 function noise() {
   return rand() + rand() + rand() - 1.5
 }
 
 function generate() {
+  dataSeed = seed
   const dataset = $('data').selectedIndex
   X = Array.from({ length: 120 }, (_, i) => {
     // 三种分布都先抽取角度，保持固定场景的随机数调用顺序。
@@ -119,27 +121,33 @@ function init() {
     const id = Math.floor(rand() * X.length)
     if (!ids.includes(id)) ids.push(id)
   }
+  frames = runKMeans(X, ids)
+  render()
+}
+
+function runKMeans(rows, ids) {
+  const log = []
   // 沿用 Python 里的记号。C[j] 是第 j 个中心，y[i] 是样本 i 所属的簇。
-  let C = ids.map(i => X[i])
+  let C = ids.map(i => rows[i])
   let y = null
   let round = 1
 
   function addFrame(s, extra = {}) {
     // 帧保存对数组的引用。更新时用 map 生成新数组，原地修改会影响回放中的旧帧。
-    frames.push({ s, C, y, round, ...extra })
+    log.push({ s, C, y, round, ...extra })
   }
 
   addFrame(STEP.INIT, { ids })
   for (; round <= 300; round++) {
     // D[i][j] 是样本 i 到中心 j 的距离。分配之前，颜色仍对应上一次的 y。
-    const D = X.map(point => C.map(center => distance(center, point)))
+    const D = rows.map(point => C.map(center => distance(center, point)))
     addFrame(STEP.DISTANCE, { D })
 
     y = D.map(nearestIndex)
     addFrame(STEP.ASSIGN, { D })
 
     const old = C
-    C = centroids(old, y)
+    C = centroids(old, y, rows)
     addFrame(STEP.MOVE, { old })
 
     const shift = Math.max(...C.map((center, j) => distance(center, old[j])))
@@ -147,7 +155,7 @@ function init() {
     if (shift === 0) break
   }
 
-  render()
+  return log
 }
 
 // SVG 的 y 轴向下，数学坐标的 y 轴向上。绘图和点击选点共用这个坐标变换。
@@ -358,8 +366,8 @@ function formatPoint(point) {
   return `(${point.map(format).join(', ')})`
 }
 
-function sse({ C, y }) {
-  return X.reduce((sum, point, i) => sum + distance(point, C[y[i]]) ** 2, 0)
+function sse({ C, y }, rows=X) {
+  return rows.reduce((sum, point, i) => sum + distance(point, C[y[i]]) ** 2, 0)
 }
 
 // 距离很接近时，增加显示位数，避免把不同的候选值显示成相同的最小值。
@@ -543,9 +551,9 @@ function renderStep(frame, nearest, selected, reveal) {
   }
 }
 
-function centroids(old, y) {
+function centroids(old, y, rows=X) {
   return old.map((center, j) => {
-    const group = X.filter((_, i) => y[i] === j)
+    const group = rows.filter((_, i) => y[i] === j)
     if (group.length === 0) return center
 
     // 分别求横、纵坐标的均值，得到新中心。
@@ -646,6 +654,7 @@ function renderControls(frame) {
   renderProgress(t, frames.length, timer, `第 ${frame.round} 轮`, `SSE ${frame.y ? format(sse(frame)) : '—'}`)
   $('modeLabel').textContent = challenge ? '返回实验' : '重心挑战'
   $('quiz').hidden = !challenge
+  $('startCompare').hidden = challenge
   $('chart').querySelector('footer').hidden = challenge
   $('regionsLabel').hidden = challenge
   for (const id of ['data', 'k', 'regen', 'init']) {

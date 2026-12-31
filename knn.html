@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>ML Lab · K 近邻</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="knn.css">
+    <link rel="stylesheet" href="style.css?v=0086d540d859">
+    <link rel="stylesheet" href="knn.css?v=af98452eca87">
   </head>
   <body class="knn" data-model="knn">
     <header>
@@ -51,9 +51,9 @@
         </article>
         <section class="card verdict">
           <div id="reading" aria-live="polite"></div>
+          <div class="knn-try"><button id="testK"></button><button id="swapOpen">换位挑战</button></div>
           <div id="ranks"></div>
           <div id="nearInfo"></div>
-          <button id="testK"></button>
           <div class="row" id="transport">
             <button id="prev">上一步</button><button id="animate" class="primary">分步演示</button><button id="forward">下一步</button>
           </div>
@@ -83,8 +83,33 @@
             <div id="variables" hidden tabindex="0" aria-label="当前步骤的变量值"></div>
           </section>
       </div>
+      <section id="swapLab" hidden aria-label="换位挑战">
+        <article class="card">
+          <div class="ends"><b id="swapLevel"></b><span id="swapCount"></span></div>
+          <h2 id="swapGoal"></h2>
+          <div id="swapField" role="group" aria-label="点两个样本交换位置，Q 不动">
+            <div class="swap-radius"></div>
+            <b class="swap-q">Q</b>
+          </div>
+          <p>点两个样本交换位置。虚线圈内和圈上共 5 个邻居。</p>
+        </article>
+        <section class="card swap-report">
+          <h2>同一个 Q，两种投票</h2>
+          <div id="swapVotes"></div>
+          <div id="swapNote" role="status"></div>
+          <div class="row">
+            <button id="swapUndo">撤销</button>
+            <button id="swapHelp">提示</button>
+            <button id="swapNext" class="primary" hidden>反过来试试</button>
+          </div>
+        </section>
+      </section>
     </main>
-    <script src="lesson.js"></script>
-    <script src="knn.js"></script>
+    <script src="lesson.js?v=8196a5b98fab"></script>
+    <script src="knn.js?v=6c6eed3af01b"></script>
+    <script src="swap.js?v=c3eedaf54d02"></script>
+    <script src="scene.js?v=db1ee3286a11"></script>
+    <script src="explore.js?v=b7cead23df0d"></script>
+    <script src="review.js?v=da591e291fcd"></script>
   </body>
 </html>

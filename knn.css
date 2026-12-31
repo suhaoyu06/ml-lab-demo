@@ -35,6 +35,15 @@
 #ranks small { color:#596982; }
 .row { margin-top:auto; }
 #testK { background:#edf2ff; color:#2544c4; min-height:42px; }
+.knn-try { display:flex; gap:6px }
+.knn-try:has(#testK[hidden]) { display:none }
+#testK {flex:1; padding:7px}
+#testK:hover { background:#dce6ff; }
+#swapOpen { color:#2646bc; border-color:#cfdbfa }
+@media(max-width:980px) {
+  .knn-try {order:-1}
+  .knn .verdict {gap:9px}
+}
 #ranks { max-height:355px; overflow:auto; scrollbar-width:thin; }
 #ranks .unsorted { display:grid; grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:3px; }
 #ranks .unsorted button { display:flex; font-size:13px; justify-content:space-between; padding:6px 4px; border-radius:7px; border:1px solid var(--line); }
@@ -70,4 +79,45 @@
   #map text[font-size] { font-size:18px; }
   .knn h2 { font-size:18px; }
   .row button { padding:7px; font-size:14px; }
+  .knn-try button {font-size:14px; padding:6px 8px}
+}
+.swapping main > :is(.neighborGrid,.sweep),.swapping #phases {display:none}
+#swapLab {display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:20px}
+#swapLevel {color:var(--blue)}
+#swapCount {color:var(--muted);font-size:14px}
+#swapGoal {margin:8px 0 14px}
+#swapField {
+  container-type:size;position:relative;isolation:isolate;border-radius:12px;
+  height:clamp(280px,32vw,440px); background-color:#f5f8fe; background-position:center;
+  background-size:36px 36px; background-image:linear-gradient(#e6ecf8 1px,transparent 1px),linear-gradient(90deg,#e6ecf8 1px,transparent 1px)
+}
+#swapField>* {--unit:min(.38cqw,.415cqh);position:absolute;transform:translate(-50%,-50%);left:50%;top:50%;border-radius:50%}
+#swapField .swap-radius {width:calc(180.4 * var(--unit));aspect-ratio:1;border:1.6px dashed #51698d;background:#ffffff78}
+.swap-q {display:grid;place-items:center;width:30px;height:30px;background:#14233e;color:white}
+#swapField button {width:44px;height:44px;padding:0}
+#swapField button:disabled {opacity:1}
+#swapField button[aria-pressed=true] {box-shadow:inset 0 0 0 2px #14233e;background:white}
+#swapField button:after {content:"";width:22px;height:22px}
+#swapField button.zero:after,#swapVotes .zero {background:#2958dc;border-radius:50%}
+#swapField button.one:after,#swapVotes .one {background:#c85012;clip-path:polygon(50% 0,100% 94%,0 94%)}
+#swapField .locked {box-shadow:inset 0 0 0 2px #aebdd8}
+@media(prefers-reduced-motion:no-preference) {
+  #swapField.ready button {transition:left .3s,top .3s}
+}
+.swap-report {display:flex;flex-direction:column;gap:20px}
+#swapVotes>div {margin:10px 0 20px}
+#swapVotes i {display:inline-block;width:18px;height:18px;margin:8px 6px 0 0}
+#swapLab p {font-size:14px;margin-bottom:0}
+#swapNote {background:#f0f4ff;color:#284999;padding:14px;border-radius:10px;line-height:1.7}
+#swapNote.solved {background:#e6f7f2;color:#096958}
+.swap-report button {flex:auto}
+@media(max-width:840px){
+  #swapLab {grid-template-columns:minmax(0,1fr);gap:10px}
+  #swapVotes {display:grid;grid-template-columns:1fr 1fr}
+  #swapVotes .ends {flex-direction:column;gap:3px}
+  #swapVotes>div {margin:0;text-align:center;font-size:14px}
+  .swap-report {gap:8px}
+  #swapNote {font-size:14px;padding:9px}
+  .swap-report h2 {display:none}
+  #swapField {height:clamp(236px,68vw,340px)}
 }

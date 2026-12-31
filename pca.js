@@ -116,3 +116,4 @@ start(reset,value=>{
   turn(value===Number(fmt(model.best,1))?model.best:value)
 },'对比最小方差')
 on('mode',()=>turn(0))
+if(typeof location!=='undefined' && location.hash==='#try') turn(perpendicular())

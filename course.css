@@ -1,4 +1,8 @@
 .course #plane { background:#f6f8fd; }
+.course #plane [data-pull] {touch-action:none;cursor:ns-resize}
+.course .board .options {border:0;padding-bottom:0}
+.course .board .options+.controls {margin-top:0}
+.course .try-note {font-size:14px; color:#2647bd; background:#edf2ff; padding:9px 12px; border-radius:9px}
 .course .options { display:flex; gap:10px; flex-wrap:wrap; align-items:center; border-bottom:1px solid var(--line); padding-bottom:14px; }
 .course .options .actions { flex:1; }
 .course .options button { padding:7px 9px; white-space:nowrap; }
